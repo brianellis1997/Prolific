@@ -107,8 +107,9 @@ Really check-ins" and Claude re-creates the job with this prompt:
   checked at once, before the redeploy reset the logs).
 - Last check-in: Nov 28 14:47 ET (28 of 28 slots, no status problem, no copyright email). Last full
   review: Nov 28. Next full review: Dec 1.
-- Proxy balance: 1.73 GB on Nov 28 (about 490 MB a day, about $15 a month). Top up when under 1 GB
-  (expected Nov 30). The dashboard asks for an emailed 6-digit code at login; read it in Gmail
+- Proxy balance: 1.73 GB on Nov 28 (about 490 MB a day, about $15 a month). Under 1 GB about Nov 30,
+  empty about Dec 2. Brian did not remember the account on Nov 28 (two login-code emails surprised
+  him), so ASK HIM before the next top-up; if he says no, set SHORTS_MONEY_SHOT_ENABLED=false. The dashboard asks for an emailed 6-digit code at login; read it in Gmail
   ("Access code" from DataImpulse).
 - Titles: no "Part 2" and a truth rule, live since 15:06 ET Nov 28 (commit 9c3ed8f), first short 20:00 ET.
 - Fact check (backlog 5, two viewer corrections): every curiosity script is checked against a web

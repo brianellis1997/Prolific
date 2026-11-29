@@ -101,11 +101,11 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 ## State (each check-in updates this)
 
-- Check-in job: e1c8030c, created Nov 23 2026 at about 7:50 PM PT with the new comment rule (replaced
-  fceecc18). Re-create it on Nov 29.
+- Check-in job: 88d00891, created Nov 29 2026 at about 11:50 AM PT (replaced e1c8030c). Re-create it on
+  Dec 5.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Nov 28 14:47 ET (28 of 28 slots, no status problem, no copyright email). Last full
+- Last check-in: Nov 29 14:47 ET (31 of 31 slots, no status problem, no copyright email). Last full
   review: Nov 28. Next full review: Dec 1.
 - Proxy balance: 1.73 GB on Nov 28 (about 490 MB a day, about $15 a month). Under 1 GB about Nov 30,
   empty about Dec 2. Brian did not remember the account on Nov 28 (two login-code emails surprised
@@ -157,7 +157,10 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Nov 24: stock shots must show the right species. Built as the subject pool (live 15:24 ET).
 - [x] Nov 28: title truth rule and no "Part 2" labels (see the Results log).
 - [x] Pool shots, run time and proxy traffic are checked at each check-in now.
-- [ ] Nov 29: re-create the check-in job (6 days old) and fill the "Real clips, first read" row.
+- [x] Nov 29: check-in job re-created (88d00891); "Real clips, first read" row filled ("Behind", rev 26).
+- [ ] Brian's answer on the proxy top-up (asked Nov 29). Balance about 1.2 GB on Nov 29, empty about
+  Dec 2. No answer by the time it is empty: set SHORTS_MONEY_SHOT_ENABLED=false (downloads would fail
+  anyway; stock is the fallback) and tell him.
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
@@ -166,6 +169,11 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Nov 29 check-in: 31 of 31 slots. Median 1.30x the old normal (n=28), hook rate 50.9% (n=24). Real
+  clips 1.20x (n=18) against 1.47x without (n=10): the gap grew (0.89, 0.86, now 0.82 of the no-clip
+  median). First long-video hit in production (pigeons short, Casper H.). Titles: no "Part 2" since the
+  change. Real clips row filled as "Behind". Asked Brian about the proxy top-up with this data.
 
 - Nov 28 full review: 28 of 28 slots. Median 1.33x the old normal (n=25), hook rate 51.1% (n=21)
   against 45.7%. Real clips: with 1.27x (n=15), without 1.47x (n=10); without Part 2 shorts, with 1.30x

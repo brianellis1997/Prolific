@@ -132,8 +132,9 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - API quota: Wait Really, Ask Grim and Slumber use ONE Google Cloud project (same OAuth client), so
   every Data API search (100 units) competes with Ask Grim's uploads. Never add search.list calls; the
   money-shot search only falls back to it when yt-dlp search fails 3 times.
-- REAL CLIPS OFF since the Nov 30 deploy after the 15:00 ET run (Rules: below 0.8x, see the Results
-  log). Turn back on with SHORTS_MONEY_SHOT_ENABLED=true (needs proxy credit).
+- REAL CLIPS OFF since 15:18 ET Nov 30 (commit 83e7395, confirmed in the container; the last short
+  with real clips is MeeIXCMptvQ, African wild dogs, 15:00 Nov 30). Rules: below 0.8x, see the Results
+  log. Turn back on with SHORTS_MONEY_SHOT_ENABLED=true (needs proxy credit).
 - Railway variables: SHORTS_MONEY_SHOT_ENABLED=false (was true), SHORTS_MONEY_SHOT_LICENSE=fair_use,
   SHORTS_MONEY_SHOT_MAX_PER_VIDEO=4 (max fair use 2 per short is the code default), YTDLP_PROXY
   (template with a `{port}` slot; the value holds the proxy login, never print it).

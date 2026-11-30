@@ -263,6 +263,21 @@ async def _web_search(query: str, cc_only: bool, limit: int = 30) -> list[dict] 
     return None
 
 
+_API_SEARCH_TIMES: list[float] = []
+API_SEARCHES_PER_DAY = 6
+
+
+def api_search_allowed(now: float | None = None) -> bool:
+    import time
+
+    now = time.time() if now is None else now
+    _API_SEARCH_TIMES[:] = [t for t in _API_SEARCH_TIMES if now - t < 86400]
+    if len(_API_SEARCH_TIMES) >= API_SEARCHES_PER_DAY:
+        return False
+    _API_SEARCH_TIMES.append(now)
+    return True
+
+
 def duration_band(video_duration: str) -> tuple[float, float]:
     return (0.0, 240.0) if video_duration == "short" else (240.0, 1200.0)
 
@@ -275,6 +290,9 @@ async def _search_candidates(
     def _search():
         yt = _get_search_client()
         if entries is None:
+            if not api_search_allowed():
+                logger.warning(f"money-shot: web search down and the daily API search cap is used, skipping '{query}'")
+                return []
             resp = yt.search().list(
                 part="snippet", q=query, type="video", videoLicense=video_license,
                 videoDuration=video_duration, safeSearch="moderate", maxResults=max_results, order="relevance",

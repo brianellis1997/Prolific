@@ -756,3 +756,13 @@ def test_titles_lose_sequel_markers():
     assert strip_sequel_marker("The Genius Reason Stop Signs Are Octagons") == "The Genius Reason Stop Signs Are Octagons"
     assert strip_sequel_marker("Part Two") == "Part Two"
     assert "Part 2" in TITLE_RULES and "true to the" in TITLE_RULES
+
+
+def test_api_search_fallback_is_capped_per_day():
+    from prolific.shorts.services import money_shot as ms
+
+    ms._API_SEARCH_TIMES.clear()
+    allowed = [ms.api_search_allowed(now=1000.0 + i) for i in range(8)]
+    assert allowed == [True] * ms.API_SEARCHES_PER_DAY + [False, False]
+    assert ms.api_search_allowed(now=1000.0 + 86400 + 10)
+    ms._API_SEARCH_TIMES.clear()

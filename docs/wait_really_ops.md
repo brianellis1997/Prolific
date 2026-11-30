@@ -105,7 +105,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 5.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Nov 29 14:47 ET (31 of 31 slots, no status problem, no copyright email). Last full
+- Last check-in: Nov 30 14:47 ET (34 of 34 slots, no status problem, no copyright email). Last full
   review: Nov 28. Next full review: Dec 1.
 - Proxy balance: 1.73 GB on Nov 28 (about 490 MB a day, about $15 a month). Under 1 GB about Nov 30,
   empty about Dec 2. Brian did not remember the account on Nov 28 (two login-code emails surprised
@@ -132,7 +132,9 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - API quota: Wait Really, Ask Grim and Slumber use ONE Google Cloud project (same OAuth client), so
   every Data API search (100 units) competes with Ask Grim's uploads. Never add search.list calls; the
   money-shot search only falls back to it when yt-dlp search fails 3 times.
-- Railway variables: SHORTS_MONEY_SHOT_ENABLED=true, SHORTS_MONEY_SHOT_LICENSE=fair_use,
+- REAL CLIPS OFF since the Nov 30 deploy after the 15:00 ET run (Rules: below 0.8x, see the Results
+  log). Turn back on with SHORTS_MONEY_SHOT_ENABLED=true (needs proxy credit).
+- Railway variables: SHORTS_MONEY_SHOT_ENABLED=false (was true), SHORTS_MONEY_SHOT_LICENSE=fair_use,
   SHORTS_MONEY_SHOT_MAX_PER_VIDEO=4 (max fair use 2 per short is the code default), YTDLP_PROXY
   (template with a `{port}` slot; the value holds the proxy login, never print it).
 - Proxy: DataImpulse residential, plan "Wait Really real clips", $5 for 5 GB bought Nov 22 (invoice
@@ -158,9 +160,11 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Nov 28: title truth rule and no "Part 2" labels (see the Results log).
 - [x] Pool shots, run time and proxy traffic are checked at each check-in now.
 - [x] Nov 29: check-in job re-created (88d00891); "Real clips, first read" row filled ("Behind", rev 26).
-- [ ] Brian's answer on the proxy top-up (asked Nov 29). Balance about 1.2 GB on Nov 29, empty about
-  Dec 2. No answer by the time it is empty: set SHORTS_MONEY_SHOT_ENABLED=false (downloads would fail
-  anyway; stock is the fallback) and tell him.
+- [ ] Brian's answer on the proxy top-up (asked Nov 29, no answer by Nov 30). Real clips are off since
+  Nov 30 by the 0.8x rule. If he says "yes" or "yes, test", top up $10 and turn them back on.
+- [ ] Dec 3 (9 shorts after the rollback): compare the shorts without real clips (from the 20:00 Nov 30
+  run) with the last 9 shorts with real clips, same age, same title and fact-check rules. Fill the
+  "Round 2, second read" row the same day.
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
@@ -169,6 +173,14 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Nov 30 check-in: 34 of 34 slots. Median 1.22x the old normal (n=31), hook rate 50.9% (n=26). Real
+  clips 1.14x (n=21) against 1.47x without (n=10): ratio 0.78, below the 0.8x rollback line, after
+  0.89, 0.86 and 0.82 on earlier days. Rolled back by the Rules: SHORTS_MONEY_SHOT_ENABLED=false from
+  the deploy after the 15:00 run. Confounders remain (Thanksgiving week Nov 26 to 29, the blue
+  raspberry spike in the no-clip group, Part 2 topics), so the next 9 shorts without clips give a
+  cleaner read under the same rules. The Data API search fallback is now capped at 6 a day, so an
+  empty proxy can never drain the quota Ask Grim's uploads share.
 
 - Nov 29 check-in: 31 of 31 slots. Median 1.30x the old normal (n=28), hook rate 50.9% (n=24). Real
   clips 1.20x (n=18) against 1.47x without (n=10): the gap grew (0.89, 0.86, now 0.82 of the no-clip

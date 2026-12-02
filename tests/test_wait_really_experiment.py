@@ -19,7 +19,7 @@ from prolific.shorts.services.caption import CaptionService, hook_display_end
 
 def test_rotation_weights_and_slot_independence():
     counts = Counter(_SHORTS_CATEGORY_ROTATION)
-    assert counts == {"animal_behavior": 3, "history_detail": 2, "science_curio": 2}
+    assert counts == {"animal_behavior": 3, "food_secret": 2, "history_detail": 1, "science_curio": 1}
     assert gcd(len(_SHORTS_CATEGORY_ROTATION), len(_parse_schedule_hours())) == 1
     assert pick_current_category(0)["key"] == "animal_behavior"
     assert pick_current_category(7)["key"] == pick_current_category(0)["key"]

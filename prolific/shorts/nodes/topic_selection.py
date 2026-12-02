@@ -262,6 +262,9 @@ async def _run_dedup_gate(
             # 2026-05-10 Toxoplasma duplicate slipped through 7 hours after
             # the original. Failing validation demotes the flag so the topic
             # can still ship as fresh, just without bypass privilege.
+            if c.is_intentional_continuation and not settings.shorts_allow_continuations:
+                logger.info("CONTINUATION FLAG DROPPED short '%s': continuations are off", c.topic[:80])
+                c.is_intentional_continuation = False
             if c.is_intentional_continuation:
                 is_valid, reason = validate_continuation(
                     continues_video_id=c.continues_video_id,

@@ -82,6 +82,7 @@ class Settings(BaseSettings):
     topic_dedup_warn_band_low: float = 0.65  # Log-only band between this and threshold
     topic_dedup_max_past_topics: int = 200  # Past topics to consider for dedup
     topic_dedup_continuation_cooldown_days: int = 30  # Long-form: min days before sequel allowed
+    shorts_allow_continuations: bool = False
     shorts_continuation_cooldown_days: int = 14  # Shorts: tighter cooldown (4-5 uploads/day)
     # Entity gate (catches LLM-rephrased entity-rename evasion)
     topic_dedup_entity_gate_enabled: bool = True  # Independent kill switch

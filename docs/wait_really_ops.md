@@ -109,6 +109,8 @@ Really check-ins" and Claude re-creates the job with this prompt:
   check-in did not run, the Mac was asleep). Last full review: Dec 2. Next full review: Dec 5.
 - Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
   (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
+  Live since 15:06 ET Dec 2 (commit e79afa9), confirmed in the container. The 15:00 Dec 2 short
+  (pirates' gold earrings, two days after the eye patch short) was the last one with continuations on.
 - Proxy balance: 1.73 GB on Nov 28 (about 490 MB a day, about $15 a month). Under 1 GB about Nov 30,
   empty about Dec 2. Brian did not remember the account on Nov 28 (two login-code emails surprised
   him), so ASK HIM before the next top-up; if he says no, set SHORTS_MONEY_SHOT_ENABLED=false. The dashboard asks for an emailed 6-digit code at login; read it in Gmail

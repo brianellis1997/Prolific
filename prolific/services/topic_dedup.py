@@ -365,7 +365,7 @@ _GENERIC_CLUSTER_STOPLIST = {
 }
 
 _ROTATION_CATEGORY_CLUSTER_TAGS = {
-    "animal-behavior", "history-detail", "science-curio", "horror-fact",
+    "animal-behavior", "history-detail", "science-curio", "horror-fact", "food-secret",
 }
 
 
@@ -587,10 +587,12 @@ SHORTS_CONTENT_CATEGORIES: list[dict[str, str]] = [
     },
     {
         "key": "science_curio",
-        "name": "Science Curiosity (Earth, plants, food, everyday objects)",
+        "name": "Science Curiosity (Earth, plants, materials)",
         "description": (
-            "Surprising facts about Earth, weather, plants, food, materials and "
-            "everyday objects, WITHOUT death, parasites, or body horror. NOT space "
+            "Surprising facts about Earth, weather, plants and materials, WITHOUT "
+            "death, parasites, or body horror. NOT food (it has its own category), "
+            "and NOT viral 'secret feature' facts about cars, stores or gadgets that "
+            "every facts channel has already posted. NOT space "
             "or astronomy, and NOT the human body or health: both underperform on "
             "this channel. Examples: 'Clouds can weigh over a million pounds', "
             "'Honey never spoils', 'Bananas are slightly radioactive', 'Hot water "
@@ -611,6 +613,20 @@ SHORTS_CONTENT_CATEGORIES: list[dict[str, str]] = [
         ),
     },
     {
+        "key": "food_secret",
+        "name": "Food and Candy Secrets",
+        "description": (
+            "Surprising true facts about foods, candy, drinks and flavors that most "
+            "viewers have eaten: where a flavor or color really comes from, why a "
+            "food looks or tastes the way it does, how a famous snack is made, a "
+            "food's odd history. Name the food in the first words. Wonder, not "
+            "health scares or diet advice. Examples: 'Blue raspberry was colored "
+            "blue so it would not look like cherry', 'White chocolate has no cocoa "
+            "solids', 'Peppers evolved spice to stop mammals but not birds', "
+            "'Ketchup was sold as medicine in the 1830s'."
+        ),
+    },
+    {
         "key": "animal_behavior",
         "name": "Animal Behavior (non-parasite, non-death)",
         "description": (
@@ -628,17 +644,18 @@ SHORTS_CONTENT_CATEGORIES: list[dict[str, str]] = [
 
 # Weighted rotation schedule (2026-10-21). Median views per short, Jun 13 to
 # Oct 14: animals 896, history 791, science 750, horror 714. So animals get 3
-# of every 7 slots, history and science 2 each, and horror is out of rotation.
+# of every 7 slots, and horror is out of rotation. 2026-12-02: food takes 2 of 7 (blue raspberry and
+# white chocolate were top-5 shorts), history and science 1 each.
 # Edit this list to re-weight; it references category keys defined in
 # SHORTS_CONTENT_CATEGORIES above.
 _SHORTS_CATEGORY_ROTATION: list[str] = [
     "animal_behavior",
-    "history_detail",
+    "food_secret",
     "animal_behavior",
-    "science_curio",
     "history_detail",
-    "animal_behavior",
     "science_curio",
+    "animal_behavior",
+    "food_secret",
 ]
 
 _SHORTS_CATEGORIES_BY_KEY = {c["key"]: c for c in SHORTS_CONTENT_CATEGORIES}
@@ -648,8 +665,8 @@ def pick_current_category(total_published: int) -> dict[str, str]:
     """Return the category dict for the current short based on rotation count.
 
     Deterministic weighted rotation: walks _SHORTS_CATEGORY_ROTATION by
-    total_published modulo its length. Animals take 3 of every 7 runs,
-    history and science 2 each.
+    total_published modulo its length. Animals take 3 of every 7 runs, food
+    2, history and science 1 each.
     """
     if not _SHORTS_CATEGORY_ROTATION or not SHORTS_CONTENT_CATEGORIES:
         return {"key": "general", "name": "General", "description": ""}

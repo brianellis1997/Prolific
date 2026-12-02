@@ -59,7 +59,7 @@ Round 2 sections with checkpoint rows).
    1.0k to 1.4k. Real footage for most of the runtime is the gap to close.
 3. Subject accuracy: check that stock clips show the named animal; else use real photos of the exact
    species (Wikimedia Commons, iNaturalist). Viewer ask Nov 22: "Please show the actual animal".
-4. Double down on winners: the scoreboard already steers topics. On each full review, look at the top 5
+4. Double down on winners: STARTED Dec 2 (food category, continuations off). The scoreboard already steers topics. On each full review, look at the top 5
    and bottom 5 by same-age ratio and move the rotation toward the winners. So far: weird food and
    everyday-object origins won (blue raspberry 23.7k, stop signs 1.3k), word origins lost (buck, 87).
 5. Fact check on the hook claim: BUILT Nov 25 after two viewer corrections (blue raspberry origin,
@@ -105,8 +105,10 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 5.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Nov 30 14:47 ET (34 of 34 slots, no status problem, no copyright email). Last full
-  review: Nov 28. Next full review: Dec 1.
+- Last check-in: Dec 2 14:47 ET (40 of 40 slots, no status problem, no copyright email; the Dec 1
+  check-in did not run, the Mac was asleep). Last full review: Dec 2. Next full review: Dec 5.
+- Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
+  (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
 - Proxy balance: 1.73 GB on Nov 28 (about 490 MB a day, about $15 a month). Under 1 GB about Nov 30,
   empty about Dec 2. Brian did not remember the account on Nov 28 (two login-code emails surprised
   him), so ASK HIM before the next top-up; if he says no, set SHORTS_MONEY_SHOT_ENABLED=false. The dashboard asks for an emailed 6-digit code at login; read it in Gmail
@@ -163,9 +165,10 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Nov 29: check-in job re-created (88d00891); "Real clips, first read" row filled ("Behind", rev 26).
 - [ ] Brian's answer on the proxy top-up (asked Nov 29, no answer by Nov 30). Real clips are off since
   Nov 30 by the 0.8x rule. If he says "yes" or "yes, test", top up $10 and turn them back on.
-- [ ] Dec 3 (9 shorts after the rollback): compare the shorts without real clips (from the 20:00 Nov 30
-  run) with the last 9 shorts with real clips, same age, same title and fact-check rules. Fill the
-  "Round 2, second read" row the same day.
+- [ ] Dec 3: fill the "Round 2, second read" row (two weeks of shorts). For real clips compare only
+  within the same dip: clip shorts Nov 27 15:00 to Nov 30 15:00 against no-clip shorts Nov 30 20:00
+  to Dec 2 15:00, same age. Later shorts also carry the new rotation, so they do not count.
+- [ ] Dec 5 full review: judge the food rotation (food shorts against the rest at the same age).
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
@@ -174,6 +177,18 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Dec 2 full review (Dec 1 was missed, the Mac slept): 40 of 40 slots, no copyright problem. Median
+  1.12x the old normal (n=37) and falling since Nov 25 (1.46x). Channel views a day fell back from the
+  Nov 21 spike to about 3,000 on Nov 25 to 28 (pre-Round 2 about 2,700), then 1,545 on Nov 29 (the
+  Sunday after Thanksgiving). Shorts from Nov 28 15:00 on sit near 0.56x, with or without real clips
+  (post-rollback 0.44x, 0.38x, 1.43x). Retention did not drop (average view 50 to 68%, engaged about
+  50%), so this is reach, not quality, and real clips are not the cause. By topic: food 2 of the top 5
+  (blue raspberry, white chocolate); the duds are a repeat (woodpecker tongue, 11 days after the
+  first, through the continuation bypass), saturated viral object facts (fuel gauge arrow 388,
+  supermarket floors 410, white plastic 450, Pisa 270) and word origins. Started backlog 4: food
+  category 2 of 7, history and science 1 each, science told to skip viral "secret feature" facts,
+  continuations off. Proxy not checked (clips are off, and its login emails confused Brian).
 
 - Nov 30 check-in: 34 of 34 slots. Median 1.22x the old normal (n=31), hook rate 50.9% (n=26). Real
   clips 1.14x (n=21) against 1.47x without (n=10): ratio 0.78, below the 0.8x rollback line, after

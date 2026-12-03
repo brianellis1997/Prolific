@@ -105,8 +105,8 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 5.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 2 14:47 ET (40 of 40 slots, no status problem, no copyright email; the Dec 1
-  check-in did not run, the Mac was asleep). Last full review: Dec 2. Next full review: Dec 5.
+- Last check-in: Dec 3 14:47 ET (43 of 43 slots, no status problem, no copyright email). Last full
+  review: Dec 2. Next full review: Dec 5.
 - Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
   (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
   Live since 15:06 ET Dec 2 (commit e79afa9), confirmed in the container. The 15:00 Dec 2 short
@@ -153,6 +153,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 | Date | Viewer | Short | Request | Action | Status |
 | --- | --- | --- | --- | --- | --- |
+| Dec 3 | @mfsharkey | King Tut's space-metal dagger (Dec 3 10:00) | "Would be cool if it actually showed the dagger... Youtube needs to ban this AI slop." | Same ask as the jacana viewer: show the real object. Real clips are off (0.8x rule, no top-up answer). Within the same dip, clips were view-neutral (0.56x with, 0.53x without), so asked Brian again on Dec 3 to top up and turn them back on. | Waiting on Brian |
 | Nov 27 | @dr.chemical8231 | Wombat cubes (CnlhgmEPNcI) | 'Those "sharp right angles" look pretty rounded to me' | Right. The fact check now softens vivid details the sources do not state; on this script it gave "distinct edges" and "dozens of blocks each night". Live since 15:14 ET Nov 27 (commit 3c71e4f). | Done, watch |
 | Nov 26 | @MrMelichor | White chocolate (U9rjb7Binws) | "Clickbait bullshit" (title: "White Chocolate is a Lie") | The title claimed more than the script. Title rule added Nov 28: titles stay curious but never claim more than the script. | Done, watch |
 | Nov 21 | @ronettviljoen9449 | Jacana dads (ZtZUPTzqfUo, Nov 19) | "Please show the actual animal in question... they just need more footage of the animal or objects" | The short showed stock of a lapwing, not a jacana. Real clips of the actual subject since Nov 22; matched to the spoken words and long videos since Nov 23; stock shots that name the animal now use real footage of it from the subject pool since Nov 24 (cow test: 8 of 15 shots real). | Done, watch |
@@ -167,9 +168,8 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Nov 29: check-in job re-created (88d00891); "Real clips, first read" row filled ("Behind", rev 26).
 - [ ] Brian's answer on the proxy top-up (asked Nov 29, no answer by Nov 30). Real clips are off since
   Nov 30 by the 0.8x rule. If he says "yes" or "yes, test", top up $10 and turn them back on.
-- [ ] Dec 3: fill the "Round 2, second read" row (two weeks of shorts). For real clips compare only
-  within the same dip: clip shorts Nov 27 15:00 to Nov 30 15:00 against no-clip shorts Nov 30 20:00
-  to Dec 2 15:00, same age. Later shorts also carry the new rotation, so they do not count.
+- [x] Dec 3: two-week row filled ("On track", doc rev 28). Real clips within the same dip: 0.56x with
+  (n=10) against 0.53x without (n=6), so view-neutral.
 - [ ] Dec 5 full review: judge the food rotation (food shorts against the rest at the same age).
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
@@ -179,6 +179,13 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Dec 3 check-in: 43 of 43 slots, no copyright problem. Two weeks: median 1,178 views for shorts 7+
+  days old (1,009 for all 43), 73% of mature shorts over 1k, hook rate 49.9%, 1.32 subscribers per
+  mature short (baseline 0.83). Real clips judged again within the same dip: 0.56x with, 0.53x
+  without, so they are view-neutral; the 0.78 that triggered the rollback compared different weeks.
+  A second viewer asked to see the real object (King Tut's dagger, "AI slop"). Pirates' gold earrings
+  short: 2,780 views at 1 day (4.1x). Asked Brian again about the $10 top-up with this evidence.
 
 - Dec 2 full review (Dec 1 was missed, the Mac slept): 40 of 40 slots, no copyright problem. Median
   1.12x the old normal (n=37) and falling since Nov 25 (1.46x). Channel views a day fell back from the

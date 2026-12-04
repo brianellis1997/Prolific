@@ -52,7 +52,8 @@ number or quote. Examples: "white chocolate has zero chocolate components" is wr
 the cocoa bean); "blue raspberry was invented to stop kids from panicking" is a made-up motive.
 
 Also soften or remove vivid details that the sources do not state: "perfect", "sharp", "exactly", "every
-single", precise numbers, or a look the footage will not show. Example: wombat droppings are roughly cube-shaped
+single", "rare" (pumice is a common rock, and a viewer said so), precise numbers, or a look the footage will
+not show. Example: wombat droppings are roughly cube-shaped
 with rounded edges, so "cubes with sharp right angles" is wrong (a viewer pointed out they look rounded).
 
 Fix only the wrong sentences, with the smallest change that makes them true. Keep the hook short, punchy and

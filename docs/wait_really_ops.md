@@ -105,7 +105,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 5.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 3 14:47 ET (43 of 43 slots, no status problem, no copyright email). Last full
+- Last check-in: Dec 4 14:47 ET (46 of 46 slots, no status problem, no copyright email). Last full
   review: Dec 2. Next full review: Dec 5.
 - Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
   (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
@@ -153,6 +153,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 | Date | Viewer | Short | Request | Action | Status |
 | --- | --- | --- | --- | --- | --- |
+| Dec 4 | @ludwigthedragon8645 | Floating rock (Dec 3 15:00) | "Not rare" (rude, but right: the short called pumice a rare rock) | The fact check now treats "rare" as a claim that needs a source. | Done, watch |
 | Dec 3 | @mfsharkey | King Tut's space-metal dagger (Dec 3 10:00) | "Would be cool if it actually showed the dagger... Youtube needs to ban this AI slop." | Same ask as the jacana viewer: show the real object. Real clips are off (0.8x rule, no top-up answer). Within the same dip, clips were view-neutral (0.56x with, 0.53x without), so asked Brian again on Dec 3 to top up and turn them back on. | Waiting on Brian |
 | Nov 27 | @dr.chemical8231 | Wombat cubes (CnlhgmEPNcI) | 'Those "sharp right angles" look pretty rounded to me' | Right. The fact check now softens vivid details the sources do not state; on this script it gave "distinct edges" and "dozens of blocks each night". Live since 15:14 ET Nov 27 (commit 3c71e4f). | Done, watch |
 | Nov 26 | @MrMelichor | White chocolate (U9rjb7Binws) | "Clickbait bullshit" (title: "White Chocolate is a Lie") | The title claimed more than the script. Title rule added Nov 28: titles stay curious but never claim more than the script. | Done, watch |
@@ -179,6 +180,12 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Dec 4 check-in: 46 of 46 slots. Median 1.11x the old normal (n=43); with real clips 1.11x (n=25),
+  without 1.12x (n=18), so clips are view-neutral overall too. Pirates' gold earrings 3,883 at 2 days
+  (no 10k breakout). First rotation shorts: bird nest prison 1,413 at 0.8 days (2.3x), strawberry
+  yogurt (first food short) 645 at 0.2 days (2.6x), King Tut dagger 198 at 1.2 days (0.28x).
+  No answer from Brian on the top-up yet.
 
 - Dec 3 check-in: 43 of 43 slots, no copyright problem. Two weeks: median 1,178 views for shorts 7+
   days old (1,009 for all 43), 73% of mature shorts over 1k, hook rate 49.9%, 1.32 subscribers per

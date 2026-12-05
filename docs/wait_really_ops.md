@@ -68,7 +68,12 @@ Round 2 sections with checkpoint rows).
    writing on a chalkboard" (Nov 23). For a real person, reject actors, costumes, statues and lookalikes.
 7. "Part 2" labels: JUDGED Nov 28. Part 2 shorts 1.17x the old normal (n=10) against 1.38x for the
    rest (n=16), and 5 of the last 6 were Part 2. Titles now stand alone (topics may still be follow-ups).
-8. Slot test: Ask Grim found its 7 PM ET short beat noon on 5 of 6 days. Compare our 10 / 15 / 20
+8. Subscribers: the channel turns few viewers into subscribers (blue raspberry: 24.5k views, 6
+   subscribers). Ideas to test later: a one-line spoken follow line at the end, a pinned comment that
+   names the next short.
+9. Slot test (Dec 5 read): Round 2 medians 10:00 ET 1.34x (n=16), 15:00 1.10x, 20:00 1.07x; the old
+   baseline had 20:00 best (892) and 10:00 second (712). The signal is not stable, so the slots stay.
+   Earlier note: Ask Grim found its 7 PM ET short beat noon on 5 of 6 days. Compare our 10 / 15 / 20
    slots on same-age ratio before you move them.
 
 ## The check-in job
@@ -101,12 +106,12 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 ## State (each check-in updates this)
 
-- Check-in job: 88d00891, created Nov 29 2026 at about 11:50 AM PT (replaced e1c8030c). Re-create it on
-  Dec 5.
+- Check-in job: 86504f6c, created Dec 5 2026 at about 11:50 AM PT (replaced 88d00891). Re-create it on
+  Dec 11.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 4 14:47 ET (46 of 46 slots, no status problem, no copyright email). Last full
-  review: Dec 2. Next full review: Dec 5.
+- Last check-in: Dec 5 14:47 ET (49 of 49 slots, no status problem, no copyright email). Last full
+  review: Dec 5. Next full review: Dec 8.
 - Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
   (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
   Live since 15:06 ET Dec 2 (commit e79afa9), confirmed in the container. The 15:00 Dec 2 short
@@ -153,6 +158,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 | Date | Viewer | Short | Request | Action | Status |
 | --- | --- | --- | --- | --- | --- |
+| Dec 5 | @Greedy_dandy | Goats (dkcvKddiR4g) | "Cats do the same thing too.. not just dogs.." | Skipped: an added fact, not a request or a correction. | No action |
 | Dec 4 | @ludwigthedragon8645 | Floating rock (Dec 3 15:00) | "Not rare" (rude, but right: the short called pumice a rare rock) | The fact check now treats "rare" as a claim that needs a source. | Done, watch |
 | Dec 3 | @mfsharkey | King Tut's space-metal dagger (Dec 3 10:00) | "Would be cool if it actually showed the dagger... Youtube needs to ban this AI slop." | Same ask as the jacana viewer: show the real object. Real clips are off (0.8x rule, no top-up answer). Within the same dip, clips were view-neutral (0.56x with, 0.53x without), so asked Brian again on Dec 3 to top up and turn them back on. | Waiting on Brian |
 | Nov 27 | @dr.chemical8231 | Wombat cubes (CnlhgmEPNcI) | 'Those "sharp right angles" look pretty rounded to me' | Right. The fact check now softens vivid details the sources do not state; on this script it gave "distinct edges" and "dozens of blocks each night". Live since 15:14 ET Nov 27 (commit 3c71e4f). | Done, watch |
@@ -171,7 +177,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Nov 30 by the 0.8x rule. If he says "yes" or "yes, test", top up $10 and turn them back on.
 - [x] Dec 3: two-week row filled ("On track", doc rev 28). Real clips within the same dip: 0.56x with
   (n=10) against 0.53x without (n=6), so view-neutral.
-- [ ] Dec 5 full review: judge the food rotation (food shorts against the rest at the same age).
+- [x] Dec 5: food rotation judged early (kept); confirm on Dec 8 with 12+ shorts.
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
@@ -180,6 +186,15 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Dec 5 full review: 49 of 49 slots, no copyright problem. Food rotation (since the 20:00 Dec 2 short),
+  6 shorts 1+ days old: median 1.25x the old normal, against about 0.55x for the shorts in the dip
+  just before it. By category: food 1.95x (strawberry yogurt) and 1.43x (Fig Newton, under 1 day);
+  animals 1.99x, 1.43x, 1.07x; history 0.32x (King Tut); science 0.67x (floating rock). Kept by the
+  Rules (well above 1.0x of the version before); confirm on Dec 8 with 12+ shorts, since part of the
+  lift may be the channel coming back after Thanksgiving. Slots: no change (see backlog 9). Real clips
+  stay off until Brian answers (asked Nov 29 and Dec 3). Proxy not checked (unused while clips are
+  off). Check-in job re-created (86504f6c).
 
 - Dec 4 check-in: 46 of 46 slots. Median 1.11x the old normal (n=43); with real clips 1.11x (n=25),
   without 1.12x (n=18), so clips are view-neutral overall too. Pirates' gold earrings 3,883 at 2 days

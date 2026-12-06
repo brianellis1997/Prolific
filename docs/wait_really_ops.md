@@ -110,7 +110,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 11.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 5 14:47 ET (49 of 49 slots, no status problem, no copyright email). Last full
+- Last check-in: Dec 6 14:47 ET (52 of 52 slots, no status problem, no copyright email). Last full
   review: Dec 5. Next full review: Dec 8.
 - Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
   (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
@@ -186,6 +186,11 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Dec 6 check-in: 52 of 52 slots. Rotation shorts keep up: bird nest 2.06x, strawberry yogurt 1.92x,
+  high heels 1.61x (1 day), sea otters 1.28x, Fig Newton 1.15x, ravens 1.12x; tree rainstorm 1,337 at
+  0.8 days and pigs 1,023 at 0.2 days are fast starts (watch pigs for a 48-hour breakout). No viewer
+  requests.
 
 - Dec 5 full review: 49 of 49 slots, no copyright problem. Food rotation (since the 20:00 Dec 2 short),
   6 shorts 1+ days old: median 1.25x the old normal, against about 0.55x for the shorts in the dip

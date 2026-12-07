@@ -110,7 +110,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 11.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 6 14:47 ET (52 of 52 slots, no status problem, no copyright email). Last full
+- Last check-in: Dec 7 14:47 ET (55 of 55 slots, no status problem, no copyright email). Last full
   review: Dec 5. Next full review: Dec 8.
 - Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
   (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
@@ -158,6 +158,8 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 | Date | Viewer | Short | Request | Action | Status |
 | --- | --- | --- | --- | --- | --- |
+| Dec 7 | @Lady_Ow_of_the_Undead | Rats' favor economy (Dec 6 20:00) | "That wasn't a rat in the beginning" | Right: with real clips off, the subject pool is off too, so stock can show the wrong animal again (third viewer on this). Plan for the Dec 8 review: a species check on stock shots that name the animal, with a photo of the exact species as the fallback; no proxy needed. | Open |
+| Dec 7 | @Cool78250 | Color orange | "well oranges are tangerine and tangerines are orange" | Skipped: a joke, not a request. | No action |
 | Dec 5 | @Greedy_dandy | Goats (dkcvKddiR4g) | "Cats do the same thing too.. not just dogs.." | Skipped: an added fact, not a request or a correction. | No action |
 | Dec 4 | @ludwigthedragon8645 | Floating rock (Dec 3 15:00) | "Not rare" (rude, but right: the short called pumice a rare rock) | The fact check now treats "rare" as a claim that needs a source. | Done, watch |
 | Dec 3 | @mfsharkey | King Tut's space-metal dagger (Dec 3 10:00) | "Would be cool if it actually showed the dagger... Youtube needs to ban this AI slop." | Same ask as the jacana viewer: show the real object. Real clips are off (0.8x rule, no top-up answer). Within the same dip, clips were view-neutral (0.56x with, 0.53x without), so asked Brian again on Dec 3 to top up and turn them back on. | Waiting on Brian |
@@ -178,6 +180,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Dec 3: two-week row filled ("On track", doc rev 28). Real clips within the same dip: 0.56x with
   (n=10) against 0.53x without (n=6), so view-neutral.
 - [x] Dec 5: food rotation judged early (kept); confirm on Dec 8 with 12+ shorts.
+- [ ] Dec 8 full review: build the stock species check (rats viewer, Dec 7); confirm the food rotation.
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
@@ -186,6 +189,10 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Dec 7 check-in: 55 of 55 slots, no copyright problem. Pigs did not break out (1,136 at 1.2 days).
+  Rotation shorts hold: strawberry yogurt 1,906 (2.1x), tree rainstorm 1,597 (1.8x), high heels 1,139,
+  rats' favors 1,035 at 0.8 days. One fair complaint: the rats short opened on another animal.
 
 - Dec 6 check-in: 52 of 52 slots. Rotation shorts keep up: bird nest 2.06x, strawberry yogurt 1.92x,
   high heels 1.61x (1 day), sea otters 1.28x, Fig Newton 1.15x, ravens 1.12x; tree rainstorm 1,337 at

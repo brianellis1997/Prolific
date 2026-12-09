@@ -229,6 +229,7 @@ async def _run_dedup_gate(
     Returns (accepted_list, rejection_log) for the retry path.
     """
     from prolific.services.topic_dedup import (
+        banned_topic_reason,
         check_dedup,
         embed_candidates_batch,
         normalize_title,
@@ -240,6 +241,12 @@ async def _run_dedup_gate(
 
     prefilter_keep: list[ShortTopicCandidate] = []
     for c in candidates:
+        banned = banned_topic_reason(f"{c.topic} {c.hook_angle}")
+        if banned:
+            logger.info("TOPIC BANNED short '%s': %s", c.topic[:80], banned)
+            stub = type("Stub", (), {"most_similar_topic": f"a banned topic ({banned})", "similarity": 2.0, "top_matches": []})()
+            rejection_log.append((c.topic, stub))
+            continue
         if normalize_title(c.topic) in normalized_past:
             logger.info("DEDUP PREFILTER REJECTED short '%s' (exact normalized match)", c.topic[:80])
             stub = type("Stub", (), {"most_similar_topic": c.topic, "similarity": 1.0, "top_matches": []})()

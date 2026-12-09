@@ -110,8 +110,10 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 11.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 7 14:47 ET (55 of 55 slots, no status problem, no copyright email). Last full
-  review: Dec 5. Next full review: Dec 8.
+- Last check-in: Dec 9 14:47 ET (61 of 61 slots, no status problem, no copyright email; the Dec 8
+  check-in did not run, the Mac was asleep). Last full review: Dec 9. Next full review: Dec 12.
+- Topic guard (from the deploy after the 15:00 Dec 9 run): candidates with health, danger or space
+  words are rejected before the duplicate gates (banned_topic_reason in topic_dedup.py).
 - Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
   (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
   Live since 15:06 ET Dec 2 (commit e79afa9), confirmed in the container. The 15:00 Dec 2 short
@@ -180,7 +182,8 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Dec 3: two-week row filled ("On track", doc rev 28). Real clips within the same dip: 0.56x with
   (n=10) against 0.53x without (n=6), so view-neutral.
 - [x] Dec 5: food rotation judged early (kept); confirm on Dec 8 with 12+ shorts.
-- [ ] Dec 8 full review: build the stock species check (rats viewer, Dec 7); confirm the food rotation.
+- [x] Dec 9 (Dec 8 review): food rotation confirmed (kept); topic guard built after 3 near-zero shorts.
+- [ ] Stock species check (rats viewer, Dec 7): build next, after the topic guard is live.
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
@@ -189,6 +192,15 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Dec 9 full review (Dec 8 was missed, the Mac slept): 61 of 61 slots, no copyright problem. Rotation
+  (18 shorts 1+ days old): median 1.15x the old normal, against about 0.55x in the dip before it;
+  animals 1.14x, history 1.16x, food 1.13x, science 0.72x. Kept. New problem: near-zero shorts that
+  the API shows as normal (public, processed, no age rating, no region limit): coffee creamer "fire
+  hazard" 3 views at 0.8 days, ketchup "sold as medicine" 84 at 2.2 days, "it rains diamonds on these
+  planets" 103 (space, already banned in the prompt), herring farts 139. Same pattern as the old
+  horror notes (a "pimple could kill you" short got 1 view). Fix: a hard topic guard for health,
+  danger and space words, and the food description now names the two failures.
 
 - Dec 7 check-in: 55 of 55 slots, no copyright problem. Pigs did not break out (1,136 at 1.2 days).
   Rotation shorts hold: strawberry yogurt 1,906 (2.1x), tree rainstorm 1,597 (1.8x), high heels 1,139,

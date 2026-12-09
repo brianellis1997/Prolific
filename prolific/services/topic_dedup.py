@@ -620,7 +620,9 @@ SHORTS_CONTENT_CATEGORIES: list[dict[str, str]] = [
             "viewers have eaten: where a flavor or color really comes from, why a "
             "food looks or tastes the way it does, how a famous snack is made, a "
             "food's odd history. Name the food in the first words. Wonder, not "
-            "health scares or diet advice. Examples: 'Blue raspberry was colored "
+            "health scares, danger or diet advice: 'Your coffee creamer is a fire "
+            "hazard' got 3 views and 'Ketchup was sold as medicine' got 84, because "
+            "health and danger framing trips YouTube's filters. Examples: 'Blue raspberry was colored "
             "blue so it would not look like cherry', 'White chocolate has no cocoa "
             "solids', 'Peppers evolved spice to stop mammals but not birds', "
             "'Ketchup was sold as medicine in the 1830s'."
@@ -659,6 +661,20 @@ _SHORTS_CATEGORY_ROTATION: list[str] = [
 ]
 
 _SHORTS_CATEGORIES_BY_KEY = {c["key"]: c for c in SHORTS_CONTENT_CATEGORIES}
+
+
+_BANNED_TOPIC_PATTERN = __import__("re").compile(
+    r"\b(hazard|hazardous|toxic|poison|poisonous|medicine|medicinal|medical|cures?|cancer|disease|"
+    r"explode|explodes|exploding|explosive|planets?|galaxy|galaxies|nasa|astronauts?|black holes?|"
+    r"universe|solar system|jupiter|saturn|neptune|uranus|exoplanets?|asteroids?|comets?|nebula)\b"
+)
+
+
+def banned_topic_reason(text: str) -> str:
+    match = _BANNED_TOPIC_PATTERN.search((text or "").lower())
+    if not match:
+        return ""
+    return f"'{match.group(0)}': health, danger and space topics get near-zero reach on this channel"
 
 
 def pick_current_category(total_published: int) -> dict[str, str]:

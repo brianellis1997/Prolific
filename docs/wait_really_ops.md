@@ -112,8 +112,10 @@ Really check-ins" and Claude re-creates the job with this prompt:
   checked at once, before the redeploy reset the logs).
 - Last check-in: Dec 9 14:47 ET (61 of 61 slots, no status problem, no copyright email; the Dec 8
   check-in did not run, the Mac was asleep). Last full review: Dec 9. Next full review: Dec 12.
-- Topic guard (from the deploy after the 15:00 Dec 9 run): candidates with health, danger or space
-  words are rejected before the duplicate gates (banned_topic_reason in topic_dedup.py).
+- Topic guard live since 15:07 ET Dec 9 (commits 8cb1a45, 3a6fece): candidates with health, danger or
+  space words (also "meds", "kill you") are rejected before the duplicate gates (banned_topic_reason
+  in topic_dedup.py). The 15:00 Dec 9 grapefruit-and-meds short was picked just before it; expect
+  low reach there.
 - Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
   (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
   Live since 15:06 ET Dec 2 (commit e79afa9), confirmed in the container. The 15:00 Dec 2 short

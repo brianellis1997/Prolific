@@ -766,3 +766,16 @@ def test_api_search_fallback_is_capped_per_day():
     assert allowed == [True] * ms.API_SEARCHES_PER_DAY + [False, False]
     assert ms.api_search_allowed(now=1000.0 + 86400 + 10)
     ms._API_SEARCH_TIMES.clear()
+
+
+def test_health_danger_and_space_topics_are_banned():
+    from prolific.services.topic_dedup import banned_topic_reason
+
+    assert banned_topic_reason("Your coffee creamer is a literal fire hazard")
+    assert banned_topic_reason("Ketchup was actually sold as medicine")
+    assert banned_topic_reason("It rains diamonds on these planets")
+    assert banned_topic_reason("Why 1800s toilets could actually explode")
+    assert not banned_topic_reason("Your strawberry yogurt contains crushed insects")
+    assert not banned_topic_reason("Cured hams hang for two years before you eat them")
+    assert not banned_topic_reason("The balloon army that fooled the Nazis")
+    assert not banned_topic_reason("Pigs are actually cleaner than your pet dog")

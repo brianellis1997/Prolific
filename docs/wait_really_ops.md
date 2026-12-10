@@ -110,8 +110,11 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 11.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 9 14:47 ET (61 of 61 slots, no status problem, no copyright email; the Dec 8
-  check-in did not run, the Mac was asleep). Last full review: Dec 9. Next full review: Dec 12.
+- Last check-in: Dec 10 14:47 ET (64 of 64 slots, no status problem, no copyright email). Last full
+  review: Dec 9. Next full review: Dec 12.
+- Species check (deploy after the 15:00 Dec 10 run): stock shots that name the short's animal must show
+  it (vision check on up to 4 Pexels thumbnails); if none does, the shot uses a photo of the animal
+  (no Pexels topic or Pixabay fallback for those shots). The animal comes from an LLM call on the topic.
 - Topic guard live since 15:07 ET Dec 9 (commits 8cb1a45, 3a6fece): candidates with health, danger or
   space words (also "meds", "kill you") are rejected before the duplicate gates (banned_topic_reason
   in topic_dedup.py). The 15:00 Dec 9 grapefruit-and-meds short was picked just before it; expect
@@ -162,7 +165,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 | Date | Viewer | Short | Request | Action | Status |
 | --- | --- | --- | --- | --- | --- |
-| Dec 7 | @Lady_Ow_of_the_Undead | Rats' favor economy (Dec 6 20:00) | "That wasn't a rat in the beginning" | Right: with real clips off, the subject pool is off too, so stock can show the wrong animal again (third viewer on this). Plan for the Dec 8 review: a species check on stock shots that name the animal, with a photo of the exact species as the fallback; no proxy needed. | Open |
+| Dec 7 | @Lady_Ow_of_the_Undead | Rats' favor economy (Dec 6 20:00) | "That wasn't a rat in the beginning" | Right: with real clips off, stock showed the wrong animal again (third viewer on this). Species check built Dec 10: for "rat grooming" Pexels offered a man combing his hair, two cats and a woman combing her hair; those are now rejected and a rat photo is used. | Done, watch |
 | Dec 7 | @Cool78250 | Color orange | "well oranges are tangerine and tangerines are orange" | Skipped: a joke, not a request. | No action |
 | Dec 5 | @Greedy_dandy | Goats (dkcvKddiR4g) | "Cats do the same thing too.. not just dogs.." | Skipped: an added fact, not a request or a correction. | No action |
 | Dec 4 | @ludwigthedragon8645 | Floating rock (Dec 3 15:00) | "Not rare" (rude, but right: the short called pumice a rare rock) | The fact check now treats "rare" as a claim that needs a source. | Done, watch |
@@ -185,7 +188,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
   (n=10) against 0.53x without (n=6), so view-neutral.
 - [x] Dec 5: food rotation judged early (kept); confirm on Dec 8 with 12+ shorts.
 - [x] Dec 9 (Dec 8 review): food rotation confirmed (kept); topic guard built after 3 near-zero shorts.
-- [ ] Stock species check (rats viewer, Dec 7): build next, after the topic guard is live.
+- [x] Stock species check built Dec 10.
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
@@ -194,6 +197,11 @@ Really check-ins" and Claude re-creates the job with this prompt:
   shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Dec 10 check-in: 64 of 64 slots, no copyright problem. The topic guard works: it banned "Pigeons
+  can identify breast cancer in scans"; the grapefruit-and-meds short picked just before the guard
+  got 3 views in a day (creamer 7 at 1.8 days), which confirms the pattern. Species check built (see
+  State). No viewer requests. Brian has not answered the clip options yet.
 
 - Dec 9 full review (Dec 8 was missed, the Mac slept): 61 of 61 slots, no copyright problem. Rotation
   (18 shorts 1+ days old): median 1.15x the old normal, against about 0.55x in the dip before it;

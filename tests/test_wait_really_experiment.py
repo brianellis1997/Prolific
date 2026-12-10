@@ -781,3 +781,20 @@ def test_health_danger_and_space_topics_are_banned():
     assert not banned_topic_reason("Cured hams hang for two years before you eat them")
     assert not banned_topic_reason("The balloon army that fooled the Nazis")
     assert not banned_topic_reason("Pigs are actually cleaner than your pet dog")
+
+
+def test_species_check_picks_the_first_candidate_that_shows_the_animal():
+    import asyncio
+
+    from prolific.shorts.nodes.stock_clip_sourcing import pick_verified_candidate
+
+    cands = [{"thumbnail_url": "mouse"}, {"thumbnail_url": "squirrel"}, {"thumbnail_url": "rat"}, {"thumbnail_url": ""}]
+    seen = []
+
+    async def check(url, subject):
+        seen.append(url)
+        return url == subject
+
+    assert asyncio.run(pick_verified_candidate(cands, 1, "rat", check)) == 2
+    assert seen == ["squirrel", "mouse", "rat"]
+    assert asyncio.run(pick_verified_candidate(cands[:2], 0, "rat", check)) is None

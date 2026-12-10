@@ -17,6 +17,68 @@ from prolific.shorts.state import ShortsPipelineState
 logger = logging.getLogger(__name__)
 
 
+class _SubjectOut(__import__("pydantic").BaseModel):
+    subject: str = ""
+
+
+class _SubjectCheck(__import__("pydantic").BaseModel):
+    shows_subject: bool
+
+
+async def extract_animal_subject(topic: str) -> str:
+    from langchain_core.messages import HumanMessage, SystemMessage
+    from prolific.services.llm import get_llm_service
+
+    try:
+        out = await get_llm_service().invoke_with_structured_output(
+            messages=[
+                SystemMessage(content=(
+                    "Name the one animal this short is about, in 1 to 3 words, for example 'rat', 'sperm whale' "
+                    "or 'African jacana'. If the short is not about an animal, return an empty string."
+                )),
+                HumanMessage(content=f"Topic: {topic}"),
+            ],
+            output_schema=_SubjectOut, tier="research", temperature=0.0,
+        )
+        return (out.subject or "").strip()
+    except Exception as exc:
+        logger.warning(f"Animal subject lookup failed (non-fatal): {exc}")
+        return ""
+
+
+async def thumbnail_shows_subject(url: str, subject: str) -> bool:
+    import base64
+
+    from prolific.services.llm import get_llm_service
+
+    data = await _download_thumbnail_bytes(url)
+    if not data:
+        return False
+    try:
+        verdict = await get_llm_service().invoke_with_image_structured(
+            prompt=(
+                f"Is there a {subject} anywhere in this image, at any size? Answer true if that animal is visible, "
+                "even small or partly hidden. Answer false if the image shows only people, other animals (for "
+                "example a cat or a mouse when the animal is a rat), a toy, a drawing or a costume."
+            ),
+            image_base64=base64.b64encode(data).decode(), output_schema=_SubjectCheck,
+            image_format="jpg", tier="vision", temperature=0.0,
+        )
+        return bool(verdict.shows_subject)
+    except Exception as exc:
+        logger.warning(f"Subject check failed (non-fatal): {exc}")
+        return False
+
+
+async def pick_verified_candidate(candidates: list[dict], best_idx: int, subject: str, check, limit: int = 4) -> int | None:
+    order = [best_idx] + [i for i in range(len(candidates)) if i != best_idx]
+    for i in order[:limit]:
+        url = candidates[i].get("thumbnail_url")
+        if url and await check(url, subject):
+            return i
+    return None
+
+
 async def _download_thumbnail_bytes(url: str) -> bytes | None:
     try:
         async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
@@ -185,6 +247,9 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
     money_shots: dict[int, tuple[str, str]] = {}
     subject_pool: list[dict] = []
     short_subject = next((t[3] for t in money_shot_targets.values() if len(t) > 3 and t[3]), "")
+    animal_subject = short_subject or (await extract_animal_subject(topic) if topic else "")
+    if animal_subject:
+        logger.info(f"Species check on for stock shots that name '{animal_subject}'")
 
     for asset in stock_segments:
         if asset.sequence_number not in money_shot_targets or asset.sequence_number in consumed:
@@ -251,10 +316,20 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
             except Exception as exc:
                 logger.warning(f"[{asset.sequence_number}] Subject pool cut failed (non-fatal): {exc}")
 
+        needs_subject = not result and bool(animal_subject) and mentions_subject(
+            f"{asset.search_query} {spoken_words(state.get('caption_segments') or [], asset)}", animal_subject,
+        )
         candidates, best_idx = (([], 0) if result else await _search_and_select(
             pexels, asset.search_query, used_video_ids,
             scene_desc, narration, previous_thumbnail,
         ))
+        if candidates and needs_subject:
+            verified = await pick_verified_candidate(candidates, best_idx, animal_subject, thumbnail_shows_subject)
+            if verified is None:
+                logger.info(f"[{asset.sequence_number}] No stock clip shows the {animal_subject}, using a photo instead")
+                candidates = []
+            else:
+                best_idx = verified
 
         if candidates:
             chosen = candidates[best_idx]
@@ -265,7 +340,7 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
             if result and chosen.get("thumbnail_url"):
                 previous_thumbnail = await _download_thumbnail_bytes(chosen["thumbnail_url"])
 
-        if not result and topic:
+        if not result and topic and not needs_subject:
             topic_words = topic.split()[:3]
             query_words = asset.search_query.split()[:2]
             topic_query = " ".join(topic_words + query_words)
@@ -276,7 +351,7 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
                 height=asset.height, used_video_ids=used_video_ids, max_pages=1,
             )
 
-        if not result and pixabay:
+        if not result and pixabay and not needs_subject:
             logger.info(f"[{asset.sequence_number}] Trying Pixabay for: '{asset.search_query}'")
             clip_source = "pixabay"
             result, video_id = await pixabay.fetch_clip(
@@ -317,7 +392,10 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
 
             file_path = None
             try:
-                urls = await _search_web_images(asset.search_query)
+                image_query = asset.search_query
+                if needs_subject and animal_subject.lower() not in image_query.lower():
+                    image_query = f"{animal_subject} {image_query}"
+                urls = await _search_web_images(image_query)
                 for url in urls[:5]:
                     if await _download_web_image(url, img_path):
                         file_path = img_path

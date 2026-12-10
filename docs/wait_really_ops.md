@@ -112,7 +112,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
   checked at once, before the redeploy reset the logs).
 - Last check-in: Dec 10 14:47 ET (64 of 64 slots, no status problem, no copyright email). Last full
   review: Dec 9. Next full review: Dec 12.
-- Species check (deploy after the 15:00 Dec 10 run): stock shots that name the short's animal must show
+- Species check, live since 15:04 ET Dec 10 (commit 7a4f28a), first short 20:00 Dec 10: stock shots that name the short's animal must show
   it (vision check on up to 4 Pexels thumbnails); if none does, the shot uses a photo of the animal
   (no Pexels topic or Pixabay fallback for those shots). The animal comes from an LLM call on the topic.
 - Topic guard live since 15:07 ET Dec 9 (commits 8cb1a45, 3a6fece): candidates with health, danger or

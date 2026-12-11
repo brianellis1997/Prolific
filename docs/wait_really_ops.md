@@ -106,11 +106,11 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 ## State (each check-in updates this)
 
-- Check-in job: 86504f6c, created Dec 5 2026 at about 11:50 AM PT (replaced 88d00891). Re-create it on
-  Dec 11.
+- Check-in job: 353a991a, created Dec 11 2026 at about 11:50 AM PT (replaced 86504f6c). Re-create it on
+  Dec 17.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 10 14:47 ET (64 of 64 slots, no status problem, no copyright email). Last full
+- Last check-in: Dec 11 14:50 ET (67 of 67 slots, no status problem, no copyright email). Last full
   review: Dec 9. Next full review: Dec 12.
 - Species check, live since 15:04 ET Dec 10 (commit 7a4f28a), first short 20:00 Dec 10: stock shots that name the short's animal must show
   it (vision check on up to 4 Pexels thumbnails); if none does, the shot uses a photo of the animal
@@ -182,8 +182,9 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Nov 28: title truth rule and no "Part 2" labels (see the Results log).
 - [x] Pool shots, run time and proxy traffic are checked at each check-in now.
 - [x] Nov 29: check-in job re-created (88d00891); "Real clips, first read" row filled ("Behind", rev 26).
-- [ ] Brian's answer on the proxy top-up (asked Nov 29, no answer by Nov 30). Real clips are off since
-  Nov 30 by the 0.8x rule. If he says "yes" or "yes, test", top up $10 and turn them back on.
+- [ ] Brian's answer on the proxy top-up (asked Nov 29, Dec 3 and Dec 9 with four clip options, no answer
+  by Dec 11). Real clips are off since Nov 30 by the 0.8x rule. If he says "yes" or "yes, test", top up
+  $10 and turn them back on.
 - [x] Dec 3: two-week row filled ("On track", doc rev 28). Real clips within the same dip: 0.56x with
   (n=10) against 0.53x without (n=6), so view-neutral.
 - [x] Dec 5: food rotation judged early (kept); confirm on Dec 8 with 12+ shorts.
@@ -192,11 +193,16 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
-- [ ] Dec 3: Round 2 two-week checkpoint row in the tracking doc.
-- [ ] Nov 29: "Real clips, first read" row in the tracking doc (shorts with a real clip against
-  shorts without, same age, plus any copyright claim). Doc rev 22 after the Nov 22 update.
 
 ## Results log (newest first)
+
+- Dec 11 check-in: 67 of 67 slots, no copyright problem, no viewer requests. Median 1.12x the old
+  normal (n=64); with real clips 1.11x, without 1.13x; hook rate 47.2%. The topic guard banned 4
+  candidates at 10:00 (cashew "toxic", popcorn "explode", chocolate milk "medicine", crackers
+  "exploding"). The species check found no Pexels clip of a wood rat for the 20:00 Dec 10 short, so
+  10 of 14 shots were photos (633 views at 0.8 days, fine so far). Weak starts to judge in the Dec 12
+  review: "Your Windows are Actually Frozen Puddles" 42 at 1.0 day, George Washington's teeth 129
+  at 1.2 days. Grapefruit and meds (picked before the guard) 4 views at 2 days.
 
 - Dec 10 check-in: 64 of 64 slots, no copyright problem. The topic guard works: it banned "Pigeons
   can identify breast cancer in scans"; the grapefruit-and-meds short picked just before the guard

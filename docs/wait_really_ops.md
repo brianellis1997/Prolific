@@ -59,7 +59,8 @@ Round 2 sections with checkpoint rows).
    1.0k to 1.4k. Real footage for most of the runtime is the gap to close.
 3. Subject accuracy: check that stock clips show the named animal; else use real photos of the exact
    species (Wikimedia Commons, iNaturalist). Viewer ask Nov 22: "Please show the actual animal".
-4. Double down on winners: STARTED Dec 2 (food category, continuations off). The scoreboard already steers topics. On each full review, look at the top 5
+4. Double down on winners: STARTED Dec 2 (food category, continuations off); Dec 13: science's slot went
+   to food. The scoreboard already steers topics. On each full review, look at the top 5
    and bottom 5 by same-age ratio and move the rotation toward the winners. So far: weird food and
    everyday-object origins won (blue raspberry 23.7k, stop signs 1.3k), word origins lost (buck, 87).
 5. Fact check on the hook claim: BUILT Nov 25 after two viewer corrections (blue raspberry origin,
@@ -110,19 +111,22 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 17.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 11 14:50 ET (67 of 67 slots, no status problem, no copyright email). Last full
-  review: Dec 9. Next full review: Dec 12.
+- Last check-in: Dec 13 14:47 ET (73 of 73 slots, no status problem, no copyright email; the Dec 12
+  check-in did not run). Last full review: Dec 13. Next full review: Dec 16.
 - Species check, live since 15:04 ET Dec 10 (commit 7a4f28a), first short 20:00 Dec 10: stock shots that name the short's animal must show
   it (vision check on up to 4 Pexels thumbnails); if none does, the shot uses a photo of the animal
   (no Pexels topic or Pixabay fallback for those shots). The animal comes from an LLM call on the topic.
+  Judged Dec 13: kept.
 - Topic guard live since 15:07 ET Dec 9 (commits 8cb1a45, 3a6fece): candidates with health, danger or
   space words (also "meds", "kill you") are rejected before the duplicate gates (banned_topic_reason
   in topic_dedup.py). The 15:00 Dec 9 grapefruit-and-meds short was picked just before it; expect
   low reach there.
-- Topic rotation from the 20:00 ET Dec 2 run: animal 3, food 2, history 1, science 1 of every 7
-  (new food_secret category); continuations off (SHORTS_ALLOW_CONTINUATIONS default false).
-  Live since 15:06 ET Dec 2 (commit e79afa9), confirmed in the container. The 15:00 Dec 2 short
-  (pirates' gold earrings, two days after the eye patch short) was the last one with continuations on.
+- Topic rotation from the 10:00 ET Dec 15 run: animal 3, food 3, history 1 of every 7 (science's slot
+  went to food). Live since 15:11 ET Dec 13 (commit 7c68a8c), confirmed in the container. Same commit:
+  the cluster gate ignores 'food-science' (it blocked most food candidates; first food slot with the
+  fix is 10:00 Dec 14), the food prompt lost its ketchup-medicine example, and titles follow the
+  fact-checked script when the topic line overstates. Before: animal 3, food 2, history 1, science 1
+  from the 20:00 ET Dec 2 run (commit e79afa9). Continuations off since Dec 2.
 - Proxy balance: 1.73 GB on Nov 28 (about 490 MB a day, about $15 a month). Under 1 GB about Nov 30,
   empty about Dec 2. Brian did not remember the account on Nov 28 (two login-code emails surprised
   him), so ASK HIM before the next top-up; if he says no, set SHORTS_MONEY_SHOT_ENABLED=false. The dashboard asks for an emailed 6-digit code at login; read it in Gmail
@@ -189,12 +193,32 @@ Really check-ins" and Claude re-creates the job with this prompt:
   (n=10) against 0.53x without (n=6), so view-neutral.
 - [x] Dec 5: food rotation judged early (kept); confirm on Dec 8 with 12+ shorts.
 - [x] Dec 9 (Dec 8 review): food rotation confirmed (kept); topic guard built after 3 near-zero shorts.
-- [x] Stock species check built Dec 10.
+- [x] Stock species check built Dec 10; judged Dec 13 (kept).
+- [ ] Dec 16 review: judge the food change (food slots from 10:00 Dec 14, the first former science slot
+  at 10:00 Dec 15) by the Rules, and check that no food pick is health or danger framed.
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
 
 ## Results log (newest first)
+
+- Dec 13 full review (the Dec 12 check-in did not run): 73 of 73 slots, no copyright problem, no
+  viewer requests. Reach dipped again: channel views a day fell from 3,700 to 5,300 (Dec 2 to 6) to
+  1,200 to 2,000 (Dec 7 to 10), while the engaged share held at 46 to 49%. So the shorts hold viewers
+  as before, but YouTube showed them to fewer people. Shorts since Dec 7 sit near 0.3x the old normal.
+  Species check kept: median 0.35x for its first 6 shorts 1+ days old, against 0.24x for the 3 shorts
+  before it (all inside the dip). The chimp short used 12 photos in 15 shots; the wood rat short used
+  10 in 14 and reached 127% average viewed. Categories since Dec 2: animal 1.07x (n=13), food 1.13x
+  without the 3 health shorts (n=5), history 0.32x (n=5), science 0.62x (n=5). Over Round 2: science
+  0.63x (n=9), food 1.33x (n=8), history about 1.0x with 2 of the top 5 shorts. Root cause of the weak
+  food picks: the cluster gate read 'food-science' as a sub-theme, so each food slot hit the last food
+  short inside the 3-day cooldown and only off-theme candidates passed (ketchup 'medicine', creamer
+  'hidden-dangers', grapefruit 'medical'). At 15:00 today it blocked 5 of 8 food candidates and
+  rhubarb 'screaming' won. Commit 7c68a8c: the gate ignores 'food-science' (a replay of today's
+  candidates: 4 of the 6 blocked now pass, the 2 with a real clash stay blocked), science's slot goes
+  to food, the ketchup example left the food prompt, and titles follow the fact-checked script (the
+  rhubarb title kept 'Scream' after the fact check removed it). Cows (10:00 today) started fast:
+  969 views in 5 hours.
 
 - Dec 11 check-in: 67 of 67 slots, no copyright problem, no viewer requests. Median 1.12x the old
   normal (n=64); with real clips 1.11x, without 1.13x; hook rate 47.2%. The topic guard banned 4

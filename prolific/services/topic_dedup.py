@@ -365,7 +365,7 @@ _GENERIC_CLUSTER_STOPLIST = {
 }
 
 _ROTATION_CATEGORY_CLUSTER_TAGS = {
-    "animal-behavior", "history-detail", "science-curio", "horror-fact", "food-secret",
+    "animal-behavior", "history-detail", "science-curio", "horror-fact", "food-secret", "food-science",
 }
 
 
@@ -624,8 +624,7 @@ SHORTS_CONTENT_CATEGORIES: list[dict[str, str]] = [
             "hazard' got 3 views and 'Ketchup was sold as medicine' got 84, because "
             "health and danger framing trips YouTube's filters. Examples: 'Blue raspberry was colored "
             "blue so it would not look like cherry', 'White chocolate has no cocoa "
-            "solids', 'Peppers evolved spice to stop mammals but not birds', "
-            "'Ketchup was sold as medicine in the 1830s'."
+            "solids', 'Peppers evolved spice to stop mammals but not birds'."
         ),
     },
     {
@@ -646,8 +645,8 @@ SHORTS_CONTENT_CATEGORIES: list[dict[str, str]] = [
 
 # Weighted rotation schedule (2026-10-21). Median views per short, Jun 13 to
 # Oct 14: animals 896, history 791, science 750, horror 714. So animals get 3
-# of every 7 slots, and horror is out of rotation. 2026-12-02: food takes 2 of 7 (blue raspberry and
-# white chocolate were top-5 shorts), history and science 1 each.
+# of every 7 slots, and horror is out of rotation. 2026-12-13: food takes 3 of 7 and history 1;
+# science is out of rotation (Round 2 median 0.63x the old normal, food 1.33x).
 # Edit this list to re-weight; it references category keys defined in
 # SHORTS_CONTENT_CATEGORIES above.
 _SHORTS_CATEGORY_ROTATION: list[str] = [
@@ -655,7 +654,7 @@ _SHORTS_CATEGORY_ROTATION: list[str] = [
     "food_secret",
     "animal_behavior",
     "history_detail",
-    "science_curio",
+    "food_secret",
     "animal_behavior",
     "food_secret",
 ]
@@ -682,8 +681,8 @@ def pick_current_category(total_published: int) -> dict[str, str]:
     """Return the category dict for the current short based on rotation count.
 
     Deterministic weighted rotation: walks _SHORTS_CATEGORY_ROTATION by
-    total_published modulo its length. Animals take 3 of every 7 runs, food
-    2, history and science 1 each.
+    total_published modulo its length. Animals and food take 3 of every 7
+    runs each, history 1.
     """
     if not _SHORTS_CATEGORY_ROTATION or not SHORTS_CONTENT_CATEGORIES:
         return {"key": "general", "name": "General", "description": ""}

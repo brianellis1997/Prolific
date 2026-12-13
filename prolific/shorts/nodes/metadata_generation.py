@@ -22,7 +22,8 @@ TITLE_RULES = (
     "\n\nTITLE RULES: The title must stand alone. Never add 'Part 2', 'Part II' or any sequel marker, "
     "because a viewer in the Shorts feed has not seen an earlier short. The title must also be true to the "
     "script: curiosity is good, but never claim more than the script says (a viewer called 'White Chocolate "
-    "is a Lie' clickbait when the script only said it has no cocoa solids)."
+    "is a Lie' clickbait when the script only said it has no cocoa solids). The topic line can overstate the "
+    "facts: when the topic and the script differ, follow the script, because the script was fact checked."
 )
 
 _SEQUEL = r"part\s*(?:2|ii|two|3|iii|three)"

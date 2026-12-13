@@ -19,7 +19,7 @@ from prolific.shorts.services.caption import CaptionService, hook_display_end
 
 def test_rotation_weights_and_slot_independence():
     counts = Counter(_SHORTS_CATEGORY_ROTATION)
-    assert counts == {"animal_behavior": 3, "food_secret": 2, "history_detail": 1, "science_curio": 1}
+    assert counts == {"animal_behavior": 3, "food_secret": 3, "history_detail": 1}
     assert gcd(len(_SHORTS_CATEGORY_ROTATION), len(_parse_schedule_hours())) == 1
     assert pick_current_category(0)["key"] == "animal_behavior"
     assert pick_current_category(7)["key"] == pick_current_category(0)["key"]
@@ -50,6 +50,9 @@ def test_cluster_gate_ignores_rotation_category_tags():
     assert not check_cluster_overlap(["history-detail", "inventions"], past, cooldown_days=7).is_dupe
     assert check_cluster_overlap(["timeline-overlap"], past, cooldown_days=7).is_dupe
     assert not check_cluster_overlap(["timeline-overlap"], [_past(["timeline-overlap"], days_ago=9)], cooldown_days=7).is_dupe
+    food_past = [_past(["inventions", "food-science"])]
+    assert not check_cluster_overlap(["food-science", "legal-loopholes"], food_past, cooldown_days=3).is_dupe
+    assert check_cluster_overlap(["food-science", "inventions"], food_past, cooldown_days=3).is_dupe
 
 
 def _shot(seq, start, end, asset_type="stock_clip"):

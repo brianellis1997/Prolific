@@ -111,12 +111,14 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 17.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 13 14:47 ET (73 of 73 slots, no status problem, no copyright email; the Dec 12
-  check-in did not run). Last full review: Dec 13. Next full review: Dec 16.
+- Last check-in: Dec 14 14:47 ET (76 of 76 slots, no status problem, no copyright email). Last full
+  review: Dec 13. Next full review: Dec 16.
 - Species check, live since 15:04 ET Dec 10 (commit 7a4f28a), first short 20:00 Dec 10: stock shots that name the short's animal must show
   it (vision check on up to 4 Pexels thumbnails); if none does, the shot uses a photo of the animal
   (no Pexels topic or Pixabay fallback for those shots). The animal comes from an LLM call on the topic.
-  Judged Dec 13: kept.
+  Judged Dec 13: kept. Since 15:11 ET Dec 14 (commit 10552d0) a close relative with the same common
+  name counts (any penguin for an Adelie penguin short); the exact-species question had rejected every
+  penguin clip. First animal short with it: 15:00 Dec 15.
 - Topic guard live since 15:07 ET Dec 9 (commits 8cb1a45, 3a6fece): candidates with health, danger or
   space words (also "meds", "kill you") are rejected before the duplicate gates (banned_topic_reason
   in topic_dedup.py). The 15:00 Dec 9 grapefruit-and-meds short was picked just before it; expect
@@ -201,6 +203,15 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
 
 ## Results log (newest first)
+
+- Dec 14 check-in: 76 of 76 slots, no copyright problem, no viewer requests. The first food slot
+  with the cluster fix (10:00) kept 'food-science' out of the gate: only wasabi was blocked (a real
+  'hidden-dangers' clash) and it picked green gummy bears, 985 views in 5 hours (3.9x). Rhubarb 1.30x
+  at 1 day, cows 1.41x. Problem found: the penguin short (20:00 Dec 13) used 14 photos in 15 shots,
+  because the animal check asked for the exact species and rejected every Pexels penguin clip, even
+  clips the clip picker scored 1.0. Dry run on 24 Pexels thumbnails: the new question accepts 8 right
+  images the old one rejected (7 penguins, a white rat) and still rejects every person, cat, dog and
+  empty scene (the chimp query returned only human faces; both reject them). Live 15:11 ET.
 
 - Dec 13 full review (the Dec 12 check-in did not run): 73 of 73 slots, no copyright problem, no
   viewer requests. Reach dipped again: channel views a day fell from 3,700 to 5,300 (Dec 2 to 6) to

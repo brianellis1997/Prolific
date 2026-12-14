@@ -58,8 +58,10 @@ async def thumbnail_shows_subject(url: str, subject: str) -> bool:
         verdict = await get_llm_service().invoke_with_image_structured(
             prompt=(
                 f"Is there a {subject} anywhere in this image, at any size? Answer true if that animal is visible, "
-                "even small or partly hidden. Answer false if the image shows only people, other animals (for "
-                "example a cat or a mouse when the animal is a rat), a toy, a drawing or a costume."
+                "even small or partly hidden. A close relative that most viewers would call by the same common "
+                "name also counts (any penguin for 'Adélie penguin', any rat for 'wood rat'). Answer false if the "
+                "image shows only people, other kinds of animals (for example a cat or a mouse when the animal is "
+                "a rat), a toy, a drawing or a costume."
             ),
             image_base64=base64.b64encode(data).decode(), output_schema=_SubjectCheck,
             image_format="jpg", tier="vision", temperature=0.0,

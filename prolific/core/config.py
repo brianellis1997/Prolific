@@ -221,6 +221,7 @@ class Settings(BaseSettings):
     # throttle level; earn it back with clean 3/day data first. Override via env
     # var (comma-separated ET hours). 10/15/20 = morning, afternoon, evening.
     shorts_cron_hours: str = "10,15,20"
+    shorts_retry_minutes: int = 10
 
     # ---- Money-shot clip sourcing ----
     # For the 1-2 key payload moments per short, search Creative-Commons YouTube

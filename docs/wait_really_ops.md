@@ -111,14 +111,17 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 17.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 14 14:47 ET (76 of 76 slots, no status problem, no copyright email). Last full
-  review: Dec 13. Next full review: Dec 16.
+- Last check-in: Dec 15 14:47 ET (78 of 79 slots: the 10:00 run failed on an LLM provider outage; no
+  status problem, no copyright email). Last full review: Dec 13. Next full review: Dec 16.
+- Failed runs retry once after 10 minutes when nothing was published (SHORTS_RETRY_MINUTES, commit
+  fe8f593, live 15:10 ET Dec 15).
 - Species check, live since 15:04 ET Dec 10 (commit 7a4f28a), first short 20:00 Dec 10: stock shots that name the short's animal must show
   it (vision check on up to 4 Pexels thumbnails); if none does, the shot uses a photo of the animal
   (no Pexels topic or Pixabay fallback for those shots). The animal comes from an LLM call on the topic.
   Judged Dec 13: kept. Since 15:11 ET Dec 14 (commit 10552d0) a close relative with the same common
   name counts (any penguin for an Adelie penguin short); the exact-species question had rejected every
-  penguin clip. First animal short with it: 15:00 Dec 15.
+  penguin clip. First animal short with it: 20:00 Dec 15 (the failed 10:00 run moved the rotation
+  one slot).
 - Topic guard live since 15:07 ET Dec 9 (commits 8cb1a45, 3a6fece): candidates with health, danger or
   space words (also "meds", "kill you") are rejected before the duplicate gates (banned_topic_reason
   in topic_dedup.py). The 15:00 Dec 9 grapefruit-and-meds short was picked just before it; expect
@@ -197,12 +200,20 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Dec 9 (Dec 8 review): food rotation confirmed (kept); topic guard built after 3 near-zero shorts.
 - [x] Stock species check built Dec 10; judged Dec 13 (kept).
 - [ ] Dec 16 review: judge the food change (food slots from 10:00 Dec 14, the first former science slot
-  at 10:00 Dec 15) by the Rules, and check that no food pick is health or danger framed.
+  ran at 15:00 Dec 15) by the Rules, and check that no food pick is health or danger framed.
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
 
 ## Results log (newest first)
+
+- Dec 15 check-in: 78 of 79 slots, no copyright problem, no viewer requests. The 10:00 run failed:
+  the LLM provider (through OpenRouter) returned 502 six times in 77 seconds during topic selection,
+  and the scheduler had no retry. The 11:26 and 13:41 LLM jobs ran fine. Fix: a failed run retries
+  once after 10 minutes when the published count did not change (commit fe8f593, live 15:10 ET). The
+  rotation moved one slot: the former science slot ran at 15:00 and picked pretzels (a topic the old
+  gate blocked on Dec 13), with 12 stock clips and no photos. Gummy bears 1.50x at 1.2 days, shrimp
+  1.29x at 1 day, penguins 0.74x at 1.8 days, Roman laundry urine 0.50x at 0.8 days.
 
 - Dec 14 check-in: 76 of 76 slots, no copyright problem, no viewer requests. The first food slot
   with the cluster fix (10:00) kept 'food-science' out of the gate: only wasabi was blocked (a real

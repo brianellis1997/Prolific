@@ -25,6 +25,43 @@ def test_rotation_weights_and_slot_independence():
     assert pick_current_category(7)["key"] == pick_current_category(0)["key"]
 
 
+def test_failed_run_retries_once_when_nothing_was_published(monkeypatch):
+    import asyncio
+    import sys
+    import types
+
+    from prolific.shorts import scheduler
+
+    added = []
+
+    class FakeScheduler:
+        def add_job(self, func, **kwargs):
+            added.append(kwargs)
+
+    async def boom():
+        raise RuntimeError("Error code: 502 - Provider returned error")
+
+    counts = iter([740, 740])
+
+    async def fake_count():
+        return next(counts)
+
+    monkeypatch.setitem(sys.modules, "prolific.shorts.graph", types.SimpleNamespace(run_shorts_pipeline=boom))
+    monkeypatch.setattr(scheduler, "_scheduler", FakeScheduler())
+    monkeypatch.setattr(scheduler, "_published_count", fake_count)
+    asyncio.run(scheduler._scheduled_run())
+    assert len(added) == 1 and added[0]["kwargs"] == {"retry": False} and added[0]["trigger"] == "date"
+
+    added.clear()
+    counts = iter([740, 740])
+    asyncio.run(scheduler._scheduled_run(retry=False))
+    assert added == []
+
+    counts = iter([740, 741])
+    asyncio.run(scheduler._scheduled_run())
+    assert added == []
+
+
 def test_schedule_spaces_shorts_five_hours_apart():
     assert settings.shorts_cron_hours == "10,15,20"
     assert _parse_schedule_hours() == [10, 15, 20]

@@ -25,11 +25,39 @@ def _parse_schedule_hours() -> list[int]:
         return [12, 20]
 
 
-async def _scheduled_run():
+async def _published_count() -> int | None:
+    try:
+        from prolific.shorts.services.shorts_history import get_shorts_history_service
+        return await get_shorts_history_service().count_published()
+    except Exception as e:
+        logger.warning(f"Could not count published shorts: {e}")
+        return None
+
+
+def _schedule_retry() -> None:
+    import datetime
+    if _scheduler is None or settings.shorts_retry_minutes <= 0:
+        return
+    run_at = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=settings.shorts_retry_minutes)
+    _scheduler.add_job(
+        _scheduled_run,
+        trigger="date",
+        run_date=run_at,
+        kwargs={"retry": False},
+        id="shorts_retry",
+        name="Shorts Pipeline (retry)",
+        replace_existing=True,
+        misfire_grace_time=600,
+    )
+    logger.info(f"Shorts run failed before upload, retrying once at {run_at:%H:%M} UTC")
+
+
+async def _scheduled_run(retry: bool = True):
     """Execute a scheduled shorts pipeline run."""
     import datetime
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     logger.info(f"=== SCHEDULED SHORTS RUN TRIGGERED ({now}) ===")
+    published_before = await _published_count()
     try:
         from prolific.shorts.graph import run_shorts_pipeline
         state = await run_shorts_pipeline()
@@ -39,6 +67,8 @@ async def _scheduled_run():
         logger.info(f"Scheduled run complete: {topic} | {phase} | {url}")
     except Exception as e:
         logger.error(f"Scheduled shorts run failed: {e}", exc_info=True)
+        if retry and published_before is not None and await _published_count() == published_before:
+            _schedule_retry()
 
 
 def start_scheduler():

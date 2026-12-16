@@ -71,7 +71,12 @@ Round 2 sections with checkpoint rows).
    rest (n=16), and 5 of the last 6 were Part 2. Titles now stand alone (topics may still be follow-ups).
 8. Subscribers: the channel turns few viewers into subscribers (blue raspberry: 24.5k views, 6
    subscribers). Ideas to test later: a one-line spoken follow line at the end, a pinned comment that
-   names the next short.
+   names the next short. Dec 16: deferred. The script prompt forbids subscribe lines, and a follow
+   line at the end breaks the loop that Shorts reward; revisit when reach is back above 1.0x.
+10. Claims true as stated: STARTED Dec 16 (see State). Hedged hooks ran at a median 0.40x the old
+   normal (n=6) against about 1.1x for the rest, and none was in the top third. The fact check makes
+   the hedge when the topic step picks a myth. Judge on Dec 19 by the same-age median and by the share
+   of final hooks with a hedge word (Round 2: 6 of 75).
 9. Slot test (Dec 5 read): Round 2 medians 10:00 ET 1.34x (n=16), 15:00 1.10x, 20:00 1.07x; the old
    baseline had 20:00 best (892) and 10:00 second (712). The signal is not stable, so the slots stay.
    Earlier note: Ask Grim found its 7 PM ET short beat noon on 5 of 6 days. Compare our 10 / 15 / 20
@@ -111,8 +116,11 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 17.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 15 14:47 ET (78 of 79 slots: the 10:00 run failed on an LLM provider outage; no
-  status problem, no copyright email). Last full review: Dec 13. Next full review: Dec 16.
+- Last check-in: Dec 16 14:47 ET (81 of 82 slots; the miss is the Dec 15 10:00 outage; no status
+  problem, no copyright email). Last full review: Dec 16. Next full review: Dec 19.
+- Topic truth rule live since 15:11 ET Dec 16 (commit fb30a56): the brainstorm and select prompts
+  reject claims that need 'may', 'often', 'a theory suggests' or 'once thought', and the drug example
+  (banned by the topic guard) is gone. First short with it: 20:00 Dec 16. Judge on Dec 19.
 - Failed runs retry once after 10 minutes when nothing was published (SHORTS_RETRY_MINUTES, commit
   fe8f593, live 15:10 ET Dec 15).
 - Species check, live since 15:04 ET Dec 10 (commit 7a4f28a), first short 20:00 Dec 10: stock shots that name the short's animal must show
@@ -130,7 +138,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
   went to food). Live since 15:11 ET Dec 13 (commit 7c68a8c), confirmed in the container. Same commit:
   the cluster gate ignores 'food-science' (it blocked most food candidates; first food slot with the
   fix is 10:00 Dec 14), the food prompt lost its ketchup-medicine example, and titles follow the
-  fact-checked script when the topic line overstates. Before: animal 3, food 2, history 1, science 1
+  fact-checked script when the topic line overstates. Judged Dec 16: kept. Before: animal 3, food 2, history 1, science 1
   from the 20:00 ET Dec 2 run (commit e79afa9). Continuations off since Dec 2.
 - Proxy balance: 1.73 GB on Nov 28 (about 490 MB a day, about $15 a month). Under 1 GB about Nov 30,
   empty about Dec 2. Brian did not remember the account on Nov 28 (two login-code emails surprised
@@ -199,13 +207,25 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Dec 5: food rotation judged early (kept); confirm on Dec 8 with 12+ shorts.
 - [x] Dec 9 (Dec 8 review): food rotation confirmed (kept); topic guard built after 3 near-zero shorts.
 - [x] Stock species check built Dec 10; judged Dec 13 (kept).
-- [ ] Dec 16 review: judge the food change (food slots from 10:00 Dec 14, the first former science slot
-  ran at 15:00 Dec 15) by the Rules, and check that no food pick is health or danger framed.
+- [x] Dec 16 review: food change judged (kept); no food pick since the fix was health or danger framed.
+- [ ] Dec 17: re-create the check-in job (353a991a, created Dec 11).
+- [ ] Dec 19 review: judge the topic truth rule (backlog 10).
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
 
 ## Results log (newest first)
+
+- Dec 16 full review: 81 of 82 slots (the Dec 15 10:00 outage), no copyright problem, no viewer
+  requests. Food change judged and kept: shorts since it went live ran at a median 0.76x the old
+  normal (n=5 with 1+ day: penguins 0.76, gummy bears 1.23, shrimp 1.12, Roman laundry urine 0.48,
+  pretzels 0.34), against 0.38x for the 12 shorts before it. The 2 shorts still due cannot change the
+  verdict. Wasabi (10:00 today) started at 792 views in 5 hours. Channel views a day: 2,506 on Dec 13,
+  up from 1,161 to 1,994 on Dec 7 to 12. Hook study: winners keep more viewers past the first
+  seconds (engaged share about 48% against 41% for losers, Dec 1 to 11). In Round 2 no top-third
+  short opened on a hedged hook and the bottom third had four; hedged hooks ran at 0.40x (n=6). Next
+  experiment, backlog 10: the topic prompts ask for claims true exactly as stated (commit fb30a56).
+  Backlog 8 deferred (a follow line breaks the loop). Proxy not checked (unused while clips are off).
 
 - Dec 15 check-in: 78 of 79 slots, no copyright problem, no viewer requests. The 10:00 run failed:
   the LLM provider (through OpenRouter) returned 502 six times in 77 seconds during topic selection,

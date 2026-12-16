@@ -73,14 +73,14 @@ Round 2 sections with checkpoint rows).
    subscribers). Ideas to test later: a one-line spoken follow line at the end, a pinned comment that
    names the next short. Dec 16: deferred. The script prompt forbids subscribe lines, and a follow
    line at the end breaks the loop that Shorts reward; revisit when reach is back above 1.0x.
-10. Claims true as stated: STARTED Dec 16 (see State). Hedged hooks ran at a median 0.40x the old
-   normal (n=6) against about 1.1x for the rest, and none was in the top third. The fact check makes
-   the hedge when the topic step picks a myth. Judge on Dec 19 by the same-age median and by the share
-   of final hooks with a hedge word (Round 2: 6 of 75).
 9. Slot test (Dec 5 read): Round 2 medians 10:00 ET 1.34x (n=16), 15:00 1.10x, 20:00 1.07x; the old
    baseline had 20:00 best (892) and 10:00 second (712). The signal is not stable, so the slots stay.
    Earlier note: Ask Grim found its 7 PM ET short beat noon on 5 of 6 days. Compare our 10 / 15 / 20
    slots on same-age ratio before you move them.
+10. Claims true as stated: STARTED Dec 16 (see State). Hedged hooks ran at a median 0.40x the old
+    normal (n=6) against about 1.1x for the rest, and none was in the top third. The fact check makes
+    the hedge when the topic step picks a myth. Judge on Dec 19 by the same-age median and by the share
+    of final hooks with a hedge word (Round 2: 6 of 75).
 
 ## The check-in job
 

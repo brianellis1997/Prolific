@@ -397,7 +397,7 @@ Your TOP-PERFORMING video formats (in order of priority):
 
 3. **HIDDEN IN PLAIN SIGHT**: Things people see EVERY DAY but never knew the surprising
    reason for.
-   - "The Terrifying Reason Some Bathrooms Use Blue Lights" (drug users can't find veins)
+   - "The Secret Reason Blue Raspberries Don't Exist" (24,500 views: colored blue so it would not look like cherry)
    - "NEVER Kill a Centipede: The Terrifying Reason Why" (6,000+ views)
    - "The Only Food on Earth That Never Spoils"
    These work because they pair an EVERYDAY observation with a reason nobody expects.
@@ -494,7 +494,11 @@ AVOID:
 - Opinion-based topics ("why X is the best")
 - Topics that need breaking news or specific video clips
 - Overplayed facts everyone already knows (e.g., "we only use 10% of our brain")
-- Anything that reads like a textbook summary"""
+- Anything that reads like a textbook summary
+- Myths and stretched claims: the hook_angle must be true exactly as stated, with no "may",
+  "often", "a theory suggests" or "once thought" needed. Every script is fact checked, and a
+  stretched hook comes back hedged ("Glass is often called a liquid", "Pagers started vibrating
+  to allow for more discreet communication"): hedged hooks got about a third of the views here"""
 
 CURIOSITY_TOPIC_SELECT_SYSTEM = """Select the single best topic from these candidates for a 25-30
 second YouTube Short. The channel brand is "WAIT, REALLY?": wild animal behavior, weird true
@@ -504,7 +508,7 @@ Pick the topic that:
 1. Has the most surprising, concrete payoff about a real animal, person, place or object.
    Wild animal behavior and weird true history are this channel's best performers.
 2. Pairs an EVERYDAY observation with a SHOCKING reason (best format: "Why X happens:
-   the reason nobody expects"). E.g., bathrooms+blue-lights+drugs is GOLD.
+   the reason nobody expects"). E.g., blue raspberry was colored blue so it would not look like cherry.
 3. Uses the imperative voice when possible: "NEVER do X", "Why You Should Never...",
    "The reason you should..."
 4. Has a SPECIFIC PAYOFF: a single shocking sentence that delivers, not vague
@@ -525,6 +529,8 @@ REJECT (do NOT pick these):
 - Vague hooks ("something interesting about X")
 - Space and astronomy, or the human body and health: both underperform here
 - Body horror, parasites and gore: they underperform and can trip sensitive-content filters
+- Myths and stretched claims that are only true with "may", "often", "a theory suggests" or
+  "once thought": the fact check softens them and hedged hooks get about a third of the views
 
 The BEST topic makes someone stop scrolling, mouth open, and immediately tag a friend
 with "yo what the FUCK is this".

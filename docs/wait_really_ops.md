@@ -112,11 +112,11 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 ## State (each check-in updates this)
 
-- Check-in job: 353a991a, created Dec 11 2026 at about 11:50 AM PT (replaced 86504f6c). Re-create it on
-  Dec 17.
+- Check-in job: 27c01a7c, created Dec 17 2026 at about 11:50 AM PT (replaced 353a991a). Re-create it on
+  Dec 23.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 16 14:47 ET (81 of 82 slots; the miss is the Dec 15 10:00 outage; no status
+- Last check-in: Dec 17 14:47 ET (84 of 85 slots; the miss is the Dec 15 10:00 outage; no status
   problem, no copyright email). Last full review: Dec 16. Next full review: Dec 19.
 - Topic truth rule live since 15:11 ET Dec 16 (commit fb30a56): the brainstorm and select prompts
   reject claims that need 'may', 'often', 'a theory suggests' or 'once thought', and the drug example
@@ -182,6 +182,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 | Date | Viewer | Short | Request | Action | Status |
 | --- | --- | --- | --- | --- | --- |
+| Dec 17 | @mooooo0-v5e | Goats ask for help with their eyes (Dec 17 10:00) | "My goat you bought me a goat thank you" | Skipped: a joke, not a request. | No action |
 | Dec 7 | @Lady_Ow_of_the_Undead | Rats' favor economy (Dec 6 20:00) | "That wasn't a rat in the beginning" | Right: with real clips off, stock showed the wrong animal again (third viewer on this). Species check built Dec 10: for "rat grooming" Pexels offered a man combing his hair, two cats and a woman combing her hair; those are now rejected and a rat photo is used. | Done, watch |
 | Dec 7 | @Cool78250 | Color orange | "well oranges are tangerine and tangerines are orange" | Skipped: a joke, not a request. | No action |
 | Dec 5 | @Greedy_dandy | Goats (dkcvKddiR4g) | "Cats do the same thing too.. not just dogs.." | Skipped: an added fact, not a request or a correction. | No action |
@@ -208,13 +209,21 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Dec 9 (Dec 8 review): food rotation confirmed (kept); topic guard built after 3 near-zero shorts.
 - [x] Stock species check built Dec 10; judged Dec 13 (kept).
 - [x] Dec 16 review: food change judged (kept); no food pick since the fix was health or danger framed.
-- [ ] Dec 17: re-create the check-in job (353a991a, created Dec 11).
+- [x] Dec 17: check-in job re-created (27c01a7c).
 - [ ] Dec 19 review: judge the topic truth rule (backlog 10).
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
 
 ## Results log (newest first)
+
+- Dec 17 check-in: 84 of 85 slots (no new miss), no copyright problem, one viewer joke (logged).
+  First shorts with the topic truth rule: Doritos began at Disneyland (20:00 Dec 16, 1.55x at 0.8
+  days) and goats ask humans for help with their eyes (10:00, 3.2x at 5 hours). Neither final hook
+  has a hedge word, but the fact check still cut the script's 'trash' and 'manipulate' wording. The
+  goat topic repeats the Nov 21 goat short (4,736 views): the duplicate gate scored it 0.728, under
+  the 0.75 reject line, so it passed with a warning. Watch whether a remake of a winner after 26
+  days keeps up. Wasabi 2.1x at 1.2 days.
 
 - Dec 16 full review: 81 of 82 slots (the Dec 15 10:00 outage), no copyright problem, no viewer
   requests. Food change judged and kept: shorts since it went live ran at a median 0.76x the old

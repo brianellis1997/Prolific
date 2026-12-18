@@ -116,7 +116,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 23.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 17 14:47 ET (84 of 85 slots; the miss is the Dec 15 10:00 outage; no status
+- Last check-in: Dec 18 14:47 ET (87 of 88 slots; the miss is the Dec 15 10:00 outage; no status
   problem, no copyright email). Last full review: Dec 16. Next full review: Dec 19.
 - Topic truth rule live since 15:11 ET Dec 16 (commit fb30a56): the brainstorm and select prompts
   reject claims that need 'may', 'often', 'a theory suggests' or 'once thought', and the drug example
@@ -182,6 +182,7 @@ Really check-ins" and Claude re-creates the job with this prompt:
 
 | Date | Viewer | Short | Request | Action | Status |
 | --- | --- | --- | --- | --- | --- |
+| Dec 18 | @JovialDavidMike | Knights fought giant snails (Dec 17 15:00) | "If the snails really were a dig at the Lombards, the artists were braver than the knights they drew..." | Skipped: an engaged comment, not a request or a correction. | No action |
 | Dec 17 | @mooooo0-v5e | Goats ask for help with their eyes (Dec 17 10:00) | "My goat you bought me a goat thank you" | Skipped: a joke, not a request. | No action |
 | Dec 7 | @Lady_Ow_of_the_Undead | Rats' favor economy (Dec 6 20:00) | "That wasn't a rat in the beginning" | Right: with real clips off, stock showed the wrong animal again (third viewer on this). Species check built Dec 10: for "rat grooming" Pexels offered a man combing his hair, two cats and a woman combing her hair; those are now rejected and a rat photo is used. | Done, watch |
 | Dec 7 | @Cool78250 | Color orange | "well oranges are tangerine and tangerines are orange" | Skipped: a joke, not a request. | No action |
@@ -211,11 +212,19 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Dec 16 review: food change judged (kept); no food pick since the fix was health or danger framed.
 - [x] Dec 17: check-in job re-created (27c01a7c).
 - [ ] Dec 19 review: judge the topic truth rule (backlog 10).
+- [ ] Dec 19 review: check titles with the topic guard words too. The 20:00 Dec 17 tonic water short
+  (hook about malaria) got the title 'The Secret Medical Reason Your Drink Glows Blue': 0.41x at 0.8
+  days. The guard only reads the topic and the hook.
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
 
 ## Results log (newest first)
+
+- Dec 18 check-in: 87 of 88 slots (no new miss), no copyright problem, one engaged viewer comment
+  (logged, no request). Truth rule shorts so far: Doritos 1.08x at 1.8 days, goats 1.51x, knights and
+  snails 1.53x (1 day), tonic water 0.41x (0.8 days, its title says 'Medical'), basset hound 1.35x
+  at 5 hours. Wasabi reached 2.09x at 2.2 days, the best short since Dec 6.
 
 - Dec 17 check-in: 84 of 85 slots (no new miss), no copyright problem, one viewer joke (logged).
   First shorts with the topic truth rule: Doritos began at Disneyland (20:00 Dec 16, 1.55x at 0.8

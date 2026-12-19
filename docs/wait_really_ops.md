@@ -77,10 +77,15 @@ Round 2 sections with checkpoint rows).
    baseline had 20:00 best (892) and 10:00 second (712). The signal is not stable, so the slots stay.
    Earlier note: Ask Grim found its 7 PM ET short beat noon on 5 of 6 days. Compare our 10 / 15 / 20
    slots on same-age ratio before you move them.
-10. Claims true as stated: STARTED Dec 16 (see State). Hedged hooks ran at a median 0.40x the old
+10. Claims true as stated: JUDGED Dec 19, kept (median 1.22x against 0.76x before; 0 of 8 final
+    hooks hedged). Started Dec 16 (see State). Hedged hooks ran at a median 0.40x the old
     normal (n=6) against about 1.1x for the rest, and none was in the top third. The fact check makes
     the hedge when the topic step picks a myth. Judge on Dec 19 by the same-age median and by the share
     of final hooks with a hedge word (Round 2: 6 of 75).
+11. Food secret truths over origin stories: STARTED Dec 19 (see State). Food shorts about what a
+    familiar food really is or what is in it (wasabi, Froot Loops, gummy bears, strawberry yogurt,
+    Fig Newtons, white chocolate, blue raspberry) ran at a median 2.2x (n=7) against 1.09x for
+    invention and origin stories (n=6). Judge on Dec 22 with the food shorts since 10:00 Dec 20.
 
 ## The check-in job
 
@@ -116,11 +121,15 @@ Really check-ins" and Claude re-creates the job with this prompt:
   Dec 23.
 - One-shots: none open (6059470d ran Nov 22 20:23 ET; 4d2ae36a was cancelled after the 15:00 short was
   checked at once, before the redeploy reset the logs).
-- Last check-in: Dec 18 14:47 ET (87 of 88 slots; the miss is the Dec 15 10:00 outage; no status
-  problem, no copyright email). Last full review: Dec 16. Next full review: Dec 19.
+- Last check-in: Dec 19 14:47 ET (90 of 91 slots; the miss is the Dec 15 10:00 outage; no status
+  problem, no copyright email). Last full review: Dec 19. Next full review: Dec 22.
 - Topic truth rule live since 15:11 ET Dec 16 (commit fb30a56): the brainstorm and select prompts
   reject claims that need 'may', 'often', 'a theory suggests' or 'once thought', and the drug example
-  (banned by the topic guard) is gone. First short with it: 20:00 Dec 16. Judge on Dec 19.
+  (banned by the topic guard) is gone. First short with it: 20:00 Dec 16. Judged Dec 19: kept.
+- Title guard and food steer live since 15:15 ET Dec 19 (commit 14b9b9d): a title that uses a topic
+  guard word is written again once, 'remedy' joins the guard, and the food description asks for the
+  secret truth about a familiar food over invention and origin stories. First food short with it:
+  10:00 Dec 20. Judge on Dec 22.
 - Failed runs retry once after 10 minutes when nothing was published (SHORTS_RETRY_MINUTES, commit
   fe8f593, live 15:10 ET Dec 15).
 - Species check, live since 15:04 ET Dec 10 (commit 7a4f28a), first short 20:00 Dec 10: stock shots that name the short's animal must show
@@ -211,15 +220,25 @@ Really check-ins" and Claude re-creates the job with this prompt:
 - [x] Stock species check built Dec 10; judged Dec 13 (kept).
 - [x] Dec 16 review: food change judged (kept); no food pick since the fix was health or danger framed.
 - [x] Dec 17: check-in job re-created (27c01a7c).
-- [ ] Dec 19 review: judge the topic truth rule (backlog 10).
-- [ ] Dec 19 review: check titles with the topic guard words too. The 20:00 Dec 17 tonic water short
-  (hook about malaria) got the title 'The Secret Medical Reason Your Drink Glows Blue': 0.41x at 0.8
-  days. The guard only reads the topic and the hook.
+- [x] Dec 19 review: topic truth rule judged (kept).
+- [x] Dec 19: titles get the topic guard check (commit 14b9b9d).
+- [ ] Dec 22 review: judge backlog 11 (food secret truths, food shorts from 10:00 Dec 20).
 
 - [x] Nov 24: blue raspberry source report (see the Results log, Nov 24).
 - [x] Nov 26: Round 2 one-week row filled (doc rev 24, "On track").
 
 ## Results log (newest first)
+
+- Dec 19 full review: 90 of 91 slots (the Dec 15 outage), no copyright problem, no viewer requests.
+  Topic truth rule judged and kept: median 1.22x for its first 6 shorts with 1+ day (Doritos 1.08,
+  goats 1.23, knights and snails 1.20, tonic water 0.29, basset hound 1.33, Froot Loops 1.25)
+  against 0.76x for the 8 shorts before it, and 0 of 8 final hooks hedged (Round 2: 6 of 75). Ants
+  1.03x at 0.8 days, Subway bread is legally cake 3.7x at 5 hours. The low one, tonic water, had a
+  'malaria remedy' hook and a title with 'Medical': titles now get the guard check and 'remedy' is
+  banned. Categories since Dec 13: food 1.17x (n=6), animal 0.94x (n=6), history n=2, so no
+  rotation change. Within food, the secret truth about a familiar food ran at 2.2x (n=7) against
+  1.09x for invention and origin stories (n=6): the food description now asks for the first kind
+  (backlog 11, commit 14b9b9d, live 15:15 ET). Proxy not checked (unused while clips are off).
 
 - Dec 18 check-in: 87 of 88 slots (no new miss), no copyright problem, one engaged viewer comment
   (logged, no request). Truth rule shorts so far: Doritos 1.08x at 1.8 days, goats 1.51x, knights and

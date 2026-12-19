@@ -616,10 +616,13 @@ SHORTS_CONTENT_CATEGORIES: list[dict[str, str]] = [
         "key": "food_secret",
         "name": "Food and Candy Secrets",
         "description": (
-            "Surprising true facts about foods, candy, drinks and flavors that most "
-            "viewers have eaten: where a flavor or color really comes from, why a "
-            "food looks or tastes the way it does, how a famous snack is made, a "
-            "food's odd history. Name the food in the first words. Wonder, not "
+            "The secret truth about a food, candy or drink that most viewers have "
+            "eaten: what it really is, what is really in it, or why it looks or "
+            "tastes the way it does. Name the food in the first words. These beat "
+            "invention and origin stories about two to one on this channel (most "
+            "restaurant wasabi is horseradish 2.2x, every Froot Loop is one flavor "
+            "1.3x, against pretzels were prayer rewards 0.8x and graham crackers "
+            "were invented to curb sin 0.2x). Wonder, not "
             "health scares, danger or diet advice: 'Your coffee creamer is a fire "
             "hazard' got 3 views and 'Ketchup was sold as medicine' got 84, because "
             "health and danger framing trips YouTube's filters. Examples: 'Blue raspberry was colored "
@@ -663,7 +666,7 @@ _SHORTS_CATEGORIES_BY_KEY = {c["key"]: c for c in SHORTS_CONTENT_CATEGORIES}
 
 
 _BANNED_TOPIC_PATTERN = __import__("re").compile(
-    r"\b(hazard|hazardous|toxic|poison|poisonous|medicine|medicinal|medical|cures?|cancer|disease|"
+    r"\b(hazard|hazardous|toxic|poison|poisonous|medicine|medicinal|medical|cures?|remedy|remedies|cancer|disease|"
     r"meds|medications?|drugs?|pills?|overdose|kill you|kills you|killing you|"
     r"explode|explodes|exploding|explosive|planets?|galaxy|galaxies|nasa|astronauts?|black holes?|"
     r"universe|solar system|jupiter|saturn|neptune|uranus|exoplanets?|asteroids?|comets?|nebula)\b"

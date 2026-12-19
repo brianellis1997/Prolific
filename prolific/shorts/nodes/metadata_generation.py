@@ -66,6 +66,22 @@ async def metadata_generation_node(state: ShortsPipelineState) -> dict:
         tier="research",
         temperature=0.5,
     )
+    from prolific.services.topic_dedup import banned_topic_reason
+
+    banned = banned_topic_reason(result.title)
+    if banned:
+        logger.info(f"Title {result.title!r} used a banned word ({banned}), writing it again")
+        retry = await llm_service.invoke_with_structured_output(
+            messages=[
+                SystemMessage(content=prompt),
+                HumanMessage(content=f"Generate the metadata now. Do not use the word {banned}."),
+            ],
+            output_schema=MetadataOutput,
+            tier="research",
+            temperature=0.5,
+        )
+        if not banned_topic_reason(retry.title):
+            result.title = retry.title
     standalone = strip_sequel_marker(result.title)
     if standalone != result.title:
         logger.info(f"Removed a sequel marker from the title: {result.title!r} -> {standalone!r}")

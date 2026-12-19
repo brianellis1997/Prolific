@@ -816,11 +816,30 @@ def test_health_danger_and_space_topics_are_banned():
     assert banned_topic_reason("It rains diamonds on these planets")
     assert banned_topic_reason("Why 1800s toilets could actually explode")
     assert banned_topic_reason("Grapefruit can actually kill you if you take common meds")
+    assert banned_topic_reason("Tonic water contains a malaria remedy that glows blue")
     assert not banned_topic_reason("Orcas kill great white sharks for one organ")
     assert not banned_topic_reason("Your strawberry yogurt contains crushed insects")
     assert not banned_topic_reason("Cured hams hang for two years before you eat them")
     assert not banned_topic_reason("The balloon army that fooled the Nazis")
     assert not banned_topic_reason("Pigs are actually cleaner than your pet dog")
+
+
+def test_title_with_a_banned_word_is_written_again(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace
+
+    from prolific.shorts.nodes import metadata_generation as mg
+
+    titles = iter(["The Secret Medical Reason Your Drink Glows Blue", "Why Your Tonic Water Glows Blue"])
+
+    class FakeLLM:
+        async def invoke_with_structured_output(self, **kwargs):
+            return mg.MetadataOutput(title=next(titles), description="d", tags=["a"])
+
+    monkeypatch.setattr(mg, "get_llm_service", lambda: FakeLLM())
+    state = {"script": SimpleNamespace(full_text="Tonic water glows blue."), "topic": "Tonic water glows blue", "niche": "curiosity"}
+    out = asyncio.run(mg.metadata_generation_node(state))
+    assert out["video_metadata"].title == "Why Your Tonic Water Glows Blue"
 
 
 def test_species_check_picks_the_first_candidate_that_shows_the_animal():

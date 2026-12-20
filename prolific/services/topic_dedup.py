@@ -625,7 +625,9 @@ SHORTS_CONTENT_CATEGORIES: list[dict[str, str]] = [
             "were invented to curb sin 0.2x). Wonder, not "
             "health scares, danger or diet advice: 'Your coffee creamer is a fire "
             "hazard' got 3 views and 'Ketchup was sold as medicine' got 84, because "
-            "health and danger framing trips YouTube's filters. Examples: 'Blue raspberry was colored "
+            "health and danger framing trips YouTube's filters. Never frame it as a chemical, "
+            "contamination or safety scare: 'American chocolate contains a chemical found in "
+            "vomit' got 3 views. Examples: 'Blue raspberry was colored "
             "blue so it would not look like cherry', 'White chocolate has no cocoa "
             "solids', 'Peppers evolved spice to stop mammals but not birds'."
         ),
@@ -667,7 +669,7 @@ _SHORTS_CATEGORIES_BY_KEY = {c["key"]: c for c in SHORTS_CONTENT_CATEGORIES}
 
 _BANNED_TOPIC_PATTERN = __import__("re").compile(
     r"\b(hazard|hazardous|toxic|poison|poisonous|medicine|medicinal|medical|cures?|remedy|remedies|cancer|disease|"
-    r"meds|medications?|drugs?|pills?|overdose|kill you|kills you|killing you|"
+    r"meds|medications?|drugs?|pills?|overdose|vomit|vomiting|puke|kill you|kills you|killing you|"
     r"explode|explodes|exploding|explosive|planets?|galaxy|galaxies|nasa|astronauts?|black holes?|"
     r"universe|solar system|jupiter|saturn|neptune|uranus|exoplanets?|asteroids?|comets?|nebula)\b"
 )

@@ -817,6 +817,7 @@ def test_health_danger_and_space_topics_are_banned():
     assert banned_topic_reason("Why 1800s toilets could actually explode")
     assert banned_topic_reason("Grapefruit can actually kill you if you take common meds")
     assert banned_topic_reason("Tonic water contains a malaria remedy that glows blue")
+    assert banned_topic_reason("American chocolate contains a chemical found in human vomit")
     assert not banned_topic_reason("Orcas kill great white sharks for one organ")
     assert not banned_topic_reason("Your strawberry yogurt contains crushed insects")
     assert not banned_topic_reason("Cured hams hang for two years before you eat them")

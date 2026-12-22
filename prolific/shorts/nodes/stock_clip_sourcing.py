@@ -387,7 +387,7 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
             updated_assets.append(updated)
             logger.info(f"[{asset.sequence_number}] Stock clip: {asset.search_query} -> {result}")
         else:
-            from prolific.shorts.nodes.image_generation import _search_web_images, _download_web_image
+            from prolific.shorts.nodes.image_generation import _search_web_images, fetch_best_photo
             img_dir = output_dir.parent / "images"
             img_dir.mkdir(parents=True, exist_ok=True)
             img_path = str(img_dir / f"web_fallback_{asset.sequence_number:02d}.png")
@@ -398,10 +398,8 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
                 if needs_subject and animal_subject.lower() not in image_query.lower():
                     image_query = f"{animal_subject} {image_query}"
                 urls = await _search_web_images(image_query)
-                for url in urls[:5]:
-                    if await _download_web_image(url, img_path):
-                        file_path = img_path
-                        break
+                if await fetch_best_photo(urls[:5], img_path, animal_subject if needs_subject else asset.search_query):
+                    file_path = img_path
             except Exception as e:
                 logger.warning(f"Web image fallback failed: {e}")
 

@@ -46,8 +46,60 @@ async def _search_web_images(query: str, max_results: int = 5) -> list[str]:
         return []
 
 
-async def _download_web_image(url: str, output_path: str) -> bool:
-    """Download an image from URL and resize to 1080x1920 portrait with blurred background fill."""
+class _PhotoLook(__import__("pydantic").BaseModel):
+    shows_subject: bool = False
+    has_watermark: bool = False
+    left: int = 0
+    right: int = 1000
+    focus: int = 500
+
+
+async def _look_at_photo(image, subject: str) -> _PhotoLook | None:
+    import base64
+    import io
+
+    from prolific.services.llm import get_llm_service
+
+    small = image.copy()
+    small.thumbnail((768, 768))
+    buffer = io.BytesIO()
+    small.save(buffer, "JPEG", quality=85)
+    try:
+        return await get_llm_service().invoke_with_image_structured(
+            prompt=(
+                f"Subject: {subject}. shows_subject: true if this photo clearly shows it (a close relative with the same "
+                "common name counts), false for the wrong thing, a chart, a page of text or a screenshot. has_watermark: true "
+                "if a logo, channel name, website or photo credit is printed on the photo. Then pick the ONE clearest example "
+                "of the subject (one animal, person or object, never the whole group or scene) and give, from 0 to 1000 across "
+                "the image width: left and right, its edges, and focus, the middle of its face or head, or of its most "
+                "important part when it has no face."
+            ),
+            image_base64=base64.b64encode(buffer.getvalue()).decode(), output_schema=_PhotoLook,
+            image_format="jpg", tier="vision", temperature=0.0,
+        )
+    except Exception as exc:
+        logger.warning(f"Photo look failed (non-fatal): {exc}")
+        return None
+
+
+def portrait_crop(width: int, height: int, left: int, right: int, focus: int) -> tuple[int, int, int, int] | None:
+    """Full-height window that keeps the focus in view: 9:16 unless that would hide more than about a third of the subject."""
+    full_width = height * 9 / 16
+    if width <= full_width * 1.05 or height < 500:
+        return None
+    lo, hi = sorted(max(0, min(1000, v)) / 1000 * width for v in (left, right))
+    window = min(width, max(full_width, (hi - lo) * 0.65))
+    at = max(0, min(1000, focus)) / 1000 * width
+    center = min(max((lo + hi) / 2, at - window * 0.25), at + window * 0.25)
+    x0 = min(max(0.0, center - window / 2), width - window)
+    return int(x0), 0, int(x0 + window), height
+
+
+async def _load_web_image(url: str):
+    from io import BytesIO
+
+    from PIL import Image
+
     try:
         async with httpx.AsyncClient(
             timeout=30,
@@ -56,49 +108,60 @@ async def _download_web_image(url: str, output_path: str) -> bool:
         ) as client:
             resp = await client.get(url)
             resp.raise_for_status()
-            content_type = resp.headers.get("content-type", "")
-            if not any(t in content_type for t in ["image/", "octet-stream"]):
-                return False
-
-            raw_path = output_path + ".raw"
-            Path(raw_path).write_bytes(resp.content)
-
-            try:
-                from PIL import Image, ImageFilter
-                img = Image.open(raw_path).convert("RGB")
-                w, h = img.size
-                target_w, target_h = 1080, 1920
-
-                bg = img.resize((target_w, target_h), Image.LANCZOS)
-                bg = bg.filter(ImageFilter.GaussianBlur(radius=30))
-
-                img_ratio = w / h
-                target_ratio = target_w / target_h
-                if img_ratio > target_ratio:
-                    scaled_w = target_w
-                    scaled_h = int(target_w / img_ratio)
-                else:
-                    scaled_h = target_h
-                    scaled_w = int(target_h * img_ratio)
-
-                scaled_w = min(scaled_w, target_w)
-                scaled_h = min(scaled_h, target_h)
-                foreground = img.resize((scaled_w, scaled_h), Image.LANCZOS)
-
-                x = (target_w - scaled_w) // 2
-                y = (target_h - scaled_h) // 2
-                bg.paste(foreground, (x, y))
-
-                bg.save(output_path, "PNG")
-                Path(raw_path).unlink(missing_ok=True)
-            except ImportError:
-                Path(raw_path).rename(output_path)
-
-            logger.info(f"Downloaded web image: {output_path} ({len(resp.content) // 1024}KB)")
-            return True
+            if not any(t in resp.headers.get("content-type", "") for t in ["image/", "octet-stream"]):
+                return None
+            return Image.open(BytesIO(resp.content)).convert("RGB")
     except Exception as e:
         logger.warning(f"Failed to download {url}: {e}")
+        return None
+
+
+def _save_portrait(img, output_path: str) -> None:
+    from PIL import Image, ImageFilter
+
+    w, h = img.size
+    target_w, target_h = 1080, 1920
+    bg = img.resize((target_w, target_h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(radius=30))
+    scale = min(target_w / w, target_h / h)
+    fitted = img.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.LANCZOS)
+    bg.paste(fitted, ((target_w - fitted.width) // 2, (target_h - fitted.height) // 2))
+    bg.save(output_path, "PNG")
+
+
+async def _download_web_image(url: str, output_path: str) -> bool:
+    """Download an image from URL and resize to 1080x1920 portrait with blurred background fill."""
+    img = await _load_web_image(url)
+    if img is None:
         return False
+    _save_portrait(img, output_path)
+    logger.info(f"Downloaded web image: {output_path}")
+    return True
+
+
+async def fetch_best_photo(urls: list[str], output_path: str, subject: str) -> bool:
+    """Save the first photo that shows the subject, has no watermark and fills the screen; settle for less only when none does."""
+    verified = first = None
+    for url in urls:
+        img = await _load_web_image(url)
+        if img is None:
+            continue
+        first = first or img
+        look = await _look_at_photo(img, subject)
+        if look and (not look.shows_subject or look.has_watermark):
+            logger.info(f"Photo rejected ({'watermark' if look.has_watermark else 'does not show the subject'}): {subject}")
+            continue
+        crop = portrait_crop(img.width, img.height, look.left, look.right, look.focus) if look else None
+        if crop or img.width <= img.height * 0.6:
+            _save_portrait(img.crop(crop) if crop else img, output_path)
+            logger.info(f"Photo fills the screen: {subject}")
+            return True
+        verified = verified or img
+    best = verified or first
+    if best is None:
+        return False
+    _save_portrait(best, output_path)
+    logger.info(f"Photo {'verified, with bars' if verified else 'not verified, best available'}: {subject}")
+    return True
 
 
 async def _verify_image_relevance(

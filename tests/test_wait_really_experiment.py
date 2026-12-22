@@ -62,6 +62,19 @@ def test_failed_run_retries_once_when_nothing_was_published(monkeypatch):
     assert added == []
 
 
+def test_photo_crop_fills_the_screen_and_keeps_the_face():
+    from prolific.shorts.nodes.image_generation import portrait_crop
+
+    x0, y0, x1, y1 = portrait_crop(1500, 1000, 700, 900, 800)
+    assert (y0, y1) == (0, 1000) and abs((x1 - x0) - 562) <= 1 and x0 <= 1050 and x1 >= 1350
+    x0, _, x1, _ = portrait_crop(1500, 1000, 200, 900, 250)
+    assert x0 + 0.2 * (x1 - x0) <= 375 <= x1
+    x0, _, x1, _ = portrait_crop(1500, 1000, 0, 1000, 500)
+    assert abs((x1 - x0) - 975) <= 1
+    assert portrait_crop(1080, 1920, 0, 1000, 500) is None
+    assert portrait_crop(640, 400, 300, 600, 450) is None
+
+
 def test_schedule_spaces_shorts_five_hours_apart():
     assert settings.shorts_cron_hours == "10,15,20"
     assert _parse_schedule_hours() == [10, 15, 20]

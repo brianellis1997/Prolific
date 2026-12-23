@@ -46,6 +46,19 @@ class PexelsService:
 
         return data.get("videos", [])
 
+    async def search_photos(self, query: str, per_page: int = 5) -> list[str]:
+        """Search Pexels for portrait photos. Returns image URLs scaled to 1920 px high."""
+        async with httpx.AsyncClient(timeout=30.0) as client:
+            resp = await client.get(
+                f"{PEXELS_BASE_URL}/v1/search",
+                headers={"Authorization": self.api_key},
+                params={"query": query, "orientation": "portrait", "per_page": per_page},
+            )
+            resp.raise_for_status()
+            photos = resp.json().get("photos", [])
+        originals = [p.get("src", {}).get("original", "") for p in photos]
+        return [f"{u.split('?')[0]}?auto=compress&cs=tinysrgb&h=1920" for u in originals if u]
+
     def _pick_best_file(self, video: dict, prefer_portrait: bool = True) -> dict | None:
         """Pick the best video file from a Pexels result (prefer HD portrait)."""
         files = video.get("video_files", [])

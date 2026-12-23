@@ -245,6 +245,7 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
             held_shots[seg.sequence_number] = nxt
     consumed: set[int] = set()
     used_source_urls: set[str] = set()
+    used_photos: set[str] = set()
     fair_use_used = 0
     money_shots: dict[int, tuple[str, str]] = {}
     subject_pool: list[dict] = []
@@ -397,8 +398,20 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
                 image_query = asset.search_query
                 if needs_subject and animal_subject.lower() not in image_query.lower():
                     image_query = f"{animal_subject} {image_query}"
-                urls = await _search_web_images(image_query)
-                if await fetch_best_photo(urls[:5], img_path, animal_subject if needs_subject else asset.search_query):
+                photo_subject = animal_subject if needs_subject else asset.search_query
+                try:
+                    stock_photos = [u for u in await pexels.search_photos(image_query, per_page=15) if u not in used_photos][:5]
+                except Exception as e:
+                    logger.warning(f"Pexels photo search failed (non-fatal): {e}")
+                    stock_photos = []
+                photo_url = await fetch_best_photo(stock_photos, img_path, photo_subject, verified_only=True)
+                if photo_url:
+                    logger.info(f"[{asset.sequence_number}] Pexels photo for '{photo_subject}'")
+                else:
+                    urls = await _search_web_images(image_query)
+                    photo_url = await fetch_best_photo([u for u in urls if u not in used_photos] or urls, img_path, photo_subject)
+                if photo_url:
+                    used_photos.add(photo_url)
                     file_path = img_path
             except Exception as e:
                 logger.warning(f"Web image fallback failed: {e}")

@@ -41,6 +41,31 @@ class ShortTopicSelection(BaseModel):
     rationale: str
 
 
+async def _cached_trending_search(search_service, query: str) -> list[dict]:
+    import json
+    import time
+    from pathlib import Path
+
+    path = Path(settings.shorts_trending_cache_path)
+    try:
+        cache = json.loads(path.read_text()) if path.exists() else {}
+    except Exception:
+        cache = {}
+    entry = cache.get(query)
+    if entry and time.time() - entry["at"] < settings.shorts_trending_cache_days * 86400:
+        return entry["results"]
+    found = await search_service.search(query=query, max_results=5, search_depth="basic")
+    results = [{"title": r.title, "snippet": r.snippet[:150], "url": getattr(r, "url", "") or ""} for r in found or []]
+    if results:
+        cache[query] = {"at": time.time(), "results": results}
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(cache))
+        except Exception as e:
+            logger.warning(f"Trending cache write failed (non-fatal): {e}")
+    return results
+
+
 async def _get_trending_context(niche: str) -> tuple[str, list[str]]:
     try:
         from prolific.services.web_search import get_web_search_service
@@ -55,15 +80,10 @@ async def _get_trending_context(niche: str) -> tuple[str, list[str]]:
         all_headlines = []
         all_urls = []
         for query in queries:
-            results = await search_service.search(
-                query=query,
-                max_results=5,
-                search_depth="basic",
-            )
-            for r in results or []:
-                all_headlines.append(f"- {r.title}: {r.snippet[:150]}")
-                if hasattr(r, "url") and r.url:
-                    all_urls.append(r.url)
+            for r in await _cached_trending_search(search_service, query):
+                all_headlines.append(f"- {r['title']}: {r['snippet']}")
+                if r["url"]:
+                    all_urls.append(r["url"])
 
         seen = set()
         unique = []

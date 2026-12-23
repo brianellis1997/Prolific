@@ -222,6 +222,8 @@ class Settings(BaseSettings):
     # var (comma-separated ET hours). 10/15/20 = morning, afternoon, evening.
     shorts_cron_hours: str = "10,15,20"
     shorts_retry_minutes: int = 10
+    shorts_trending_cache_path: str = "/app/data/trending_cache.json"
+    shorts_trending_cache_days: int = 30
 
     # ---- Money-shot clip sourcing ----
     # For the 1-2 key payload moments per short, search Creative-Commons YouTube

@@ -75,6 +75,54 @@ def test_photo_crop_fills_the_screen_and_keeps_the_face():
     assert portrait_crop(640, 400, 300, 600, 450) is None
 
 
+def test_best_photo_returns_the_url_it_used(monkeypatch, tmp_path):
+    import asyncio
+
+    from PIL import Image
+
+    from prolific.shorts.nodes import image_generation as ig
+
+    async def fake_load(url):
+        return Image.new("RGB", (900, 1600) if "tall" in url else (1200, 400))
+
+    async def fake_look(image, subject):
+        return ig._PhotoLook(shows_subject="wrong" not in subject, left=0, right=1000, focus=500)
+
+    monkeypatch.setattr(ig, "_load_web_image", fake_load)
+    monkeypatch.setattr(ig, "_look_at_photo", fake_look)
+    out = str(tmp_path / "p.png")
+    assert asyncio.run(ig.fetch_best_photo(["wide", "tall"], out, "rat")) == "tall"
+    assert Image.open(out).size == (1080, 1920)
+    assert asyncio.run(ig.fetch_best_photo(["wide"], out, "rat")) == "wide"
+    assert asyncio.run(ig.fetch_best_photo(["tall"], out, "wrong", verified_only=True)) == ""
+    assert asyncio.run(ig.fetch_best_photo(["tall"], out, "wrong")) == "tall"
+
+
+def test_trending_searches_are_reused_for_thirty_days(monkeypatch, tmp_path):
+    import asyncio
+    import json
+    from types import SimpleNamespace
+
+    from prolific.shorts.nodes import topic_selection as ts
+
+    cache = tmp_path / "trending.json"
+    monkeypatch.setattr(ts.settings, "shorts_trending_cache_path", str(cache))
+    calls = []
+
+    class FakeSearch:
+        async def search(self, query, max_results, search_depth):
+            calls.append(query)
+            return [SimpleNamespace(title="Octopus", snippet="x" * 400, url="https://example.com/a")]
+
+    first = asyncio.run(ts._cached_trending_search(FakeSearch(), "animals"))
+    assert asyncio.run(ts._cached_trending_search(FakeSearch(), "animals")) == first and calls == ["animals"]
+    old = json.loads(cache.read_text())
+    old["animals"]["at"] -= 31 * 86400
+    cache.write_text(json.dumps(old))
+    asyncio.run(ts._cached_trending_search(FakeSearch(), "animals"))
+    assert calls == ["animals", "animals"]
+
+
 def test_schedule_spaces_shorts_five_hours_apart():
     assert settings.shorts_cron_hours == "10,15,20"
     assert _parse_schedule_hours() == [10, 15, 20]

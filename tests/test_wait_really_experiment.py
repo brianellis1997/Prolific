@@ -75,6 +75,28 @@ def test_photo_crop_fills_the_screen_and_keeps_the_face():
     assert portrait_crop(640, 400, 300, 600, 450) is None
 
 
+def test_hook_text_shows_on_even_shorts_only(tmp_path):
+    import sys
+
+    from prolific.shorts.services.caption import show_hook_text
+
+    sys.path.insert(0, "scripts")
+    from wait_really_checkin import hook_text_groups
+
+    assert [show_hook_text("alternate", n) for n in (776, 777, None)] == [True, False, False]
+    assert show_hook_text("on", 777) and not show_hook_text("off", 776)
+    videos = [{"id": v} for v in ("old", "39fGgr_WB0A", "n776", "n777", "n778")]
+    assert hook_text_groups(videos) == {"n777": False, "n778": True}
+
+    segments = [CaptionSegment(word=w, start_time=i * 0.4, end_time=i * 0.4 + 0.35) for i, w in enumerate("Goats ask humans for help.".split())]
+    service = CaptionService(api_key="x")
+    with_hook = service.generate_dynamic_ass(segments, str(tmp_path / "a.ass"), hook_text="Goats ask {for} help", hook_end=2.0)
+    without = service.generate_dynamic_ass(segments, str(tmp_path / "b.ass"))
+    lines = [line for line in open(with_hook) if line.startswith("Dialogue") and ",Hook," in line]
+    assert len(lines) == 1 and lines[0].strip().endswith("GOATS ASK FOR HELP") and "0:00:02.00" in lines[0]
+    assert not [line for line in open(without) if line.startswith("Dialogue") and ",Hook," in line]
+
+
 def test_best_photo_returns_the_url_it_used(monkeypatch, tmp_path):
     import asyncio
 

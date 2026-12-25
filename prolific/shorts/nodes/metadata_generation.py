@@ -23,7 +23,9 @@ TITLE_RULES = (
     "because a viewer in the Shorts feed has not seen an earlier short. The title must also be true to the "
     "script: curiosity is good, but never claim more than the script says (a viewer called 'White Chocolate "
     "is a Lie' clickbait when the script only said it has no cocoa solids). The topic line can overstate the "
-    "facts: when the topic and the script differ, follow the script, because the script was fact checked."
+    "facts: when the topic and the script differ, follow the script, because the script was fact checked. Never make "
+    "a safe food ingredient sound harmful or call it the raw thing: 'You Are Eating Wood in Your Parmesan Cheese' was "
+    "wrong, 'Your Parmesan Contains a Fiber Made From Wood Pulp' is right."
 )
 
 _SEQUEL = r"part\s*(?:2|ii|two|3|iii|three)"

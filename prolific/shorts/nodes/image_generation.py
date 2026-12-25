@@ -140,15 +140,18 @@ async def _download_web_image(url: str, output_path: str) -> bool:
 
 async def fetch_best_photo(urls: list[str], output_path: str, subject: str, verified_only: bool = False) -> str:
     """Save the first photo that shows the subject, has no watermark and fills the screen, and return its URL ("" when none fits)."""
-    verified = first = None
-    verified_url = first_url = ""
+    verified = first = marked = None
+    verified_url = first_url = marked_url = ""
     for url in urls:
         img = await _load_web_image(url)
         if img is None:
             continue
-        if first is None:
-            first, first_url = img, url
         look = await _look_at_photo(img, subject)
+        if look and look.has_watermark:
+            if marked is None:
+                marked, marked_url = img, url
+        elif first is None:
+            first, first_url = img, url
         if look and (not look.shows_subject or look.has_watermark):
             logger.info(f"Photo rejected ({'watermark' if look.has_watermark else 'does not show the subject'}): {subject}")
             continue
@@ -159,7 +162,9 @@ async def fetch_best_photo(urls: list[str], output_path: str, subject: str, veri
             return url
         if verified is None:
             verified, verified_url = img, url
-    best, best_url = (verified, verified_url) if verified else ((None, "") if verified_only else (first, first_url))
+    best, best_url = verified, verified_url
+    if best is None and not verified_only:
+        best, best_url = (first, first_url) if first else (marked, marked_url)
     if best is None:
         return ""
     _save_portrait(best, output_path)

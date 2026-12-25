@@ -17,6 +17,7 @@ HOOK_FONT_SIZE = 88
 FONTS_DIR = Path(__file__).resolve().parent.parent / "media" / "fonts"
 DYN_FONT_NAME = "Poppins SemiBold"
 DYN_FONT_SIZE = 118
+DYN_HOOK_FONT_SIZE = 132
 DYN_MAX_CHARS = 16
 DYN_WORDS_PER_GROUP = 3
 DYN_ACTIVE_COLOUR = "&H0000E1FF&"
@@ -80,6 +81,12 @@ def dynamic_caption_events(
     return events
 HOOK_MIN_SECONDS = 2.0
 HOOK_MAX_SECONDS = 3.2
+
+
+def show_hook_text(mode: str, short_number: int | None) -> bool:
+    if mode == "alternate":
+        return short_number is not None and short_number % 2 == 0
+    return mode == "on"
 
 
 def hook_display_end(segments: list[CaptionSegment], opening_word_count: int) -> float:
@@ -246,6 +253,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         video_width: int = 1080,
         video_height: int = 1920,
         credits: list[tuple[float, float, str]] | None = None,
+        hook_text: str = "",
+        hook_end: float = 0.0,
     ) -> str:
         header = f"""[Script Info]
 Title: Shorts Dynamic Captions
@@ -258,11 +267,15 @@ WrapStyle: 0
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Dyn,{DYN_FONT_NAME},{DYN_FONT_SIZE},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,9,4,2,50,50,{int(video_height * 0.30)},1
 Style: Credit,{DYN_FONT_NAME},34,&H30FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,3,1,8,60,60,{int(video_height * 0.12)},1
+Style: Hook,{DYN_FONT_NAME},{DYN_HOOK_FONT_SIZE},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,3,16,0,8,70,70,{int(video_height * 0.15)},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
         events = dynamic_caption_events(segments, self._seconds_to_ass_time)
+        clean_hook = " ".join(re.sub(r"[{}\\]", "", hook_text).split()).upper()
+        if clean_hook and hook_end > 0:
+            events.append(f"Dialogue: 2,{self._seconds_to_ass_time(0.0)},{self._seconds_to_ass_time(hook_end)},Hook,,0,0,0,,{clean_hook}")
         for start, end, text in credits or []:
             clean = re.sub(r"[{}\\]", "", text).strip()
             if clean and end > start:

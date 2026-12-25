@@ -16,6 +16,17 @@ COHORTS = {
     "round 1 (Oct 22 to Nov 18)": (datetime(2026, 10, 22, 18, 55, tzinfo=ET), datetime(2026, 11, 19, 0, 13, tzinfo=ET)),
 }
 STATE_FILE = Path("docs/wait_really_checkin_state.json")
+HOOK_TEXT_ANCHOR = ("39fGgr_WB0A", 775)
+HOOK_TEXT_FIRST = 777
+
+
+def hook_text_groups(videos: list[dict]) -> dict[str, bool]:
+    ids = [v["id"] for v in videos]
+    if HOOK_TEXT_ANCHOR[0] not in ids:
+        return {}
+    start = ids.index(HOOK_TEXT_ANCHOR[0])
+    numbers = {v["id"]: HOOK_TEXT_ANCHOR[1] + i - start for i, v in enumerate(videos)}
+    return {vid: n % 2 == 0 for vid, n in numbers.items() if n >= HOOK_TEXT_FIRST}
 
 
 def clients(credentials_path: str):
@@ -181,6 +192,8 @@ def main() -> None:
         if r:
             print(f"Median of new shorts (1+ days old) vs {name}: {st.median(r):.2f}x (n={len(r)})")
     split = {"with real clips": [], "without real clips": []}
+    hook_text = hook_text_groups(videos)
+    hook_split = {"on": [], "off": []}
     first_name = next(iter(COHORTS))
     for v in current:
         age = (now - v["published"]).total_seconds() / 86400
@@ -188,6 +201,8 @@ def main() -> None:
             typical = st.median(at_age(c, age) for c in curves[first_name])
             if typical > 0:
                 split["with real clips" if v["real_clips"] else "without real clips"].append(v["views"] / typical)
+                if v["id"] in hook_text:
+                    hook_split["on" if hook_text[v["id"]] else "off"].append(v["views"] / typical)
     if split["with real clips"]:
         print("Real clips: " + ", ".join(f"{k} {st.median(r):.2f}x (n={len(r)})" for k, r in split.items() if r) + f" vs {first_name}")
     for v in current:
@@ -203,6 +218,13 @@ def main() -> None:
     old_rates = hook_rates(ya, [v["id"] for v in old], date(2026, 9, 15), now.date())
     if rates:
         print(f"Hook rate (engaged views / views): new {st.median(rates.values()):.1f}% (n={len(rates)}) vs old normal {st.median(old_rates.values()):.1f}%")
+    if hook_text:
+        for name, shown in (("on", True), ("off", False)):
+            stay = [rates[i] for i, flag in hook_text.items() if flag == shown and i in rates]
+            views = hook_split[name]
+            print(f"On-screen hook text {name}: "
+                  + (f"{st.median(views):.2f}x (n={len(views)} at 1+ days)" if views else "no short at 1+ days yet")
+                  + (f", hook rate {st.median(stay):.1f}% (n={len(stay)})" if stay else ""))
 
     since = datetime.fromisoformat(state["last_checkin"]) if state.get("last_checkin") else now - timedelta(days=7)
     recent = [v for v in videos if v["published"] >= now - timedelta(days=30)]

@@ -399,11 +399,13 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
                 if needs_subject and animal_subject.lower() not in image_query.lower():
                     image_query = f"{animal_subject} {image_query}"
                 photo_subject = animal_subject if needs_subject else asset.search_query
+                stock_photos: list[str] = []
                 try:
-                    stock_photos = [u for u in await pexels.search_photos(image_query, per_page=15) if u not in used_photos][:5]
+                    for photo_query in dict.fromkeys([image_query, photo_subject]):
+                        found = await pexels.search_photos(photo_query, per_page=15)
+                        stock_photos += [u for u in found if u not in used_photos and u not in stock_photos][:4]
                 except Exception as e:
                     logger.warning(f"Pexels photo search failed (non-fatal): {e}")
-                    stock_photos = []
                 photo_url = await fetch_best_photo(stock_photos, img_path, photo_subject, verified_only=True)
                 if photo_url:
                     logger.info(f"[{asset.sequence_number}] Pexels photo for '{photo_subject}'")

@@ -10,7 +10,7 @@ from langchain_core.messages import AIMessage
 
 from prolific.core.config import settings
 from prolific.services.video import VideoAssemblyService
-from prolific.shorts.services.caption import get_caption_service, hook_display_end
+from prolific.shorts.services.caption import get_caption_service, hook_display_end, show_hook_text
 from prolific.shorts.state import ShortsPipelineState
 
 logger = logging.getLogger(__name__)
@@ -1129,8 +1129,20 @@ async def video_assembly_node(state: ShortsPipelineState) -> dict:
                 if a.credit:
                     credits.append((offset, offset + a.duration_seconds, f"Video: {a.credit}"))
                 offset += a.duration_seconds
+            script_obj = state.get("script")
+            hook_text = getattr(script_obj, "on_screen_hook", "") or ""
+            try:
+                from prolific.shorts.services.shorts_history import get_shorts_history_service
+                short_number = await get_shorts_history_service().count_published()
+            except Exception as e:
+                logger.warning(f"Short number lookup failed (non-fatal): {e}")
+                short_number = None
+            shown = bool(hook_text) and show_hook_text(settings.shorts_hook_text, short_number)
+            opening_words = len(re.split(r"(?<=[.!?])\s+", (getattr(script_obj, "full_text", "") or "").strip(), maxsplit=1)[0].split())
+            logger.info(f"HOOK TEXT {'on' if shown else 'off'} (short {short_number}): '{hook_text}'")
             caption_service.generate_dynamic_ass(
                 segments=segments, output_path=subtitle_path, video_width=1080, video_height=1920, credits=credits,
+                hook_text=hook_text if shown else "", hook_end=hook_display_end(segments, opening_words) if shown else 0.0,
             )
             fonts_dir = str(FONTS_DIR) if FONTS_DIR.exists() else None
         else:

@@ -56,6 +56,12 @@ single", "rare" (pumice is a common rock, and a viewer said so), precise numbers
 not show. Example: wombat droppings are roughly cube-shaped
 with rounded edges, so "cubes with sharp right angles" is wrong (a viewer pointed out they look rounded).
 
+Food must surprise, not scare. When an ingredient has an odd source but is approved and safe to eat, keep the odd source
+in the hook ("Grated Parmesan often contains a fiber made from wood pulp", "Jelly beans get their shine from an insect
+resin") and say once, later in the script, that it is safe to eat. Never call the refined ingredient the raw thing ("you
+are eating wood", "sawdust") and remove any hint that it is hidden, harmful or a trick ("hiding in plain sight", "without
+realizing it"). A viewer called the parmesan short fear-mongering for this.
+
 Fix only the wrong sentences, with the smallest change that makes them true. Keep the hook short, punchy and
 claim-first, keep the same four parts and about the same length. Return every part, changed or not. In fixes,
 write one line per change: "was: ... now: ... because: ...". If nothing is wrong, return the parts unchanged

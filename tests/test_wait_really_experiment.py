@@ -878,7 +878,7 @@ def test_titles_lose_sequel_markers():
     assert strip_sequel_marker("Vampire Bats Adopt Orphans? The Selfless Truth (Part II)") == "Vampire Bats Adopt Orphans? The Selfless Truth"
     assert strip_sequel_marker("The Genius Reason Stop Signs Are Octagons") == "The Genius Reason Stop Signs Are Octagons"
     assert strip_sequel_marker("Part Two") == "Part Two"
-    assert "Part 2" in TITLE_RULES and "true to the" in TITLE_RULES
+    assert "Part 2" in TITLE_RULES and "must match the script" in TITLE_RULES and "blunt" in TITLE_RULES
 
 
 def test_api_search_fallback_is_capped_per_day():

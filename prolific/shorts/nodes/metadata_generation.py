@@ -20,12 +20,10 @@ class MetadataOutput(BaseModel):
 
 TITLE_RULES = (
     "\n\nTITLE RULES: The title must stand alone. Never add 'Part 2', 'Part II' or any sequel marker, "
-    "because a viewer in the Shorts feed has not seen an earlier short. The title must also be true to the "
-    "script: curiosity is good, but never claim more than the script says (a viewer called 'White Chocolate "
-    "is a Lie' clickbait when the script only said it has no cocoa solids). The topic line can overstate the "
-    "facts: when the topic and the script differ, follow the script, because the script was fact checked. Never make "
-    "a safe food ingredient sound harmful or call it the raw thing: 'You Are Eating Wood in Your Parmesan Cheese' was "
-    "wrong, 'Your Parmesan Contains a Fiber Made From Wood Pulp' is right."
+    "because a viewer in the Shorts feed has not seen an earlier short. Be blunt and provocative, in the style of "
+    "'Your Sushi Wasabi is Actually a Lie', 'White Chocolate is a Lie' or 'You Are Eating Wood in Your Parmesan "
+    "Cheese'. The title may exaggerate the feeling, but the fact inside it must match the script: when the topic "
+    "line and the script differ on a fact, the script is right."
 )
 
 _SEQUEL = r"part\s*(?:2|ii|two|3|iii|three)"

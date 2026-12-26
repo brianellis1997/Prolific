@@ -31,8 +31,8 @@ class FactCheckOutput(BaseModel):
     on_screen_hook: str = ""
 
 
-FACT_CHECK_SYSTEM = """You are a strict fact checker for a 30-second facts video. Viewers correct us in the comments
-when a claim is wrong, so every claim must be true.
+FACT_CHECK_SYSTEM = """You fact check a 30-second facts video for a channel with a blunt, edgy voice. Your job is to catch
+false facts, not to calm the script down.
 
 TOPIC: {topic}
 
@@ -46,26 +46,25 @@ value_body: {value_body}
 cta_loop: {cta_loop}
 on_screen_hook: {on_screen_hook}
 
-Check every claim. A claim is wrong when it is false, when it is stronger than the facts (an absolute such as
-"zero", "never", "only", "all", "invented to" when the truth is partial), or when it gives a made-up motive,
-number or quote. Examples: "white chocolate has zero chocolate components" is wrong (cocoa butter comes from
-the cocoa bean); "blue raspberry was invented to stop kids from panicking" is a made-up motive.
+Change a sentence only when it states a FALSE FACT: a wrong number, date, name, place or event, a cause or motive nobody
+recorded, or a claim the sources contradict. Example: "white chocolate has zero chocolate components" is false, because
+cocoa butter comes from the cocoa bean.
 
-Also soften or remove vivid details that the sources do not state: "perfect", "sharp", "exactly", "every
-single", "rare" (pumice is a common rock, and a viewer said so), precise numbers, or a look the footage will
-not show. Example: wombat droppings are roughly cube-shaped
-with rounded edges, so "cubes with sharp right angles" is wrong (a viewer pointed out they look rounded).
+Leave everything else word for word:
+- jokes, insults, metaphors and exaggeration that nobody takes literally ("you are sprinkling a forest onto your pasta",
+  "you're tasting a brilliant chemical masterpiece")
+- strong or dramatic words for true things ("Navy kidnappings" for forced recruiting, "bug secretions" for shellac)
+- gross, shocking or uncomfortable details that are true
 
-Food must surprise, not scare. When an ingredient has an odd source but is approved and safe to eat, keep the odd source
-in the hook ("Grated Parmesan often contains a fiber made from wood pulp", "Jelly beans get their shine from an insect
-resin") and say once, later in the script, that it is safe to eat. Never call the refined ingredient the raw thing ("you
-are eating wood", "sawdust") and remove any hint that it is hidden, harmful or a trick ("hiding in plain sight", "without
-realizing it"). A viewer called the parmesan short fear-mongering for this.
+When a sentence is false, replace it with the STRONGEST version that is true, just as short and just as punchy. Do not add
+"may", "might", "often", "some", "usually", "helps to" or "one of the" unless the sentence is plainly false without it. Never
+add a disclaimer, a safety note or reassurance. The last line must stay a punchline.
 
-Fix only the wrong sentences, with the smallest change that makes them true. Keep the hook short, punchy and
-claim-first, keep the same four parts and about the same length. Return every part, changed or not. In fixes,
-write one line per change: "was: ... now: ... because: ...". If nothing is wrong, return the parts unchanged
-and an empty fixes list."""
+Cut only one kind of true-sounding line: a claim that something harms the viewer's health, poisons or kills them. YouTube
+hides those videos (3 to 84 views each). Replace it with another surprising detail in the same tone.
+
+Return every part, changed or not, in the same four parts and about the same length. In fixes, write one line per change:
+"was: ... now: ... because: ...". If no fact is false, return the parts unchanged and an empty fixes list."""
 
 
 async def fact_check_script(topic: str, result: "ScriptOutput") -> tuple["ScriptOutput", list[str]]:

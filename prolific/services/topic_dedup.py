@@ -669,7 +669,7 @@ _SHORTS_CATEGORIES_BY_KEY = {c["key"]: c for c in SHORTS_CONTENT_CATEGORIES}
 
 _BANNED_TOPIC_PATTERN = __import__("re").compile(
     r"\b(hazard|hazardous|toxic|poison|poisonous|medicine|medicinal|medical|cures?|remedy|remedies|cancer|disease|"
-    r"meds|medications?|drugs?|pills?|overdose|vomit|vomiting|puke|kill you|kills you|killing you|"
+    r"meds|medications?|drugs?|marijuana|cannabis|weed|cocaine|heroin|opium|pills?|overdose|vomit|vomiting|puke|kill you|kills you|killing you|"
     r"explode|explodes|exploding|explosive|planets?|galaxy|galaxies|nasa|astronauts?|black holes?|"
     r"universe|solar system|jupiter|saturn|neptune|uranus|exoplanets?|asteroids?|comets?|nebula)\b"
 )

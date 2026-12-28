@@ -15,6 +15,28 @@ CHUNK_SIZE = 4500
 ELEVENLABS_BASE_URL = "https://api.elevenlabs.io/v1"
 
 
+def words_from_alignment(alignment: dict) -> list[tuple[str, float, float]]:
+    words: list[tuple[str, float, float]] = []
+    current, start, end = "", 0.0, 0.0
+    for char, begin, finish in zip(
+        alignment.get("characters") or [],
+        alignment.get("character_start_times_seconds") or [],
+        alignment.get("character_end_times_seconds") or [],
+    ):
+        if char.isspace():
+            if current:
+                words.append((current, start, end))
+            current = ""
+            continue
+        if not current:
+            start = begin
+        current += char
+        end = finish
+    if current:
+        words.append((current, start, end))
+    return [w for w in words if any(c.isalnum() for c in w[0])]
+
+
 class TTSService:
     def __init__(
         self,
@@ -92,6 +114,37 @@ class TTSService:
                     logger.error(f"TTS failed after {max_retries} attempts: {e}")
 
         raise last_error
+
+    async def synthesize_with_word_times(self, text: str, output_path: str) -> tuple[float, list[tuple[str, float, float]]]:
+        """Synthesize text to MP3 and return (duration, [(word, start, end)]) from the voice's own character timing."""
+        import base64
+
+        body = {
+            "text": text,
+            "model_id": self.model_id,
+            "voice_settings": {
+                "stability": self.stability,
+                "similarity_boost": self.similarity_boost,
+                "style": self.style,
+                "use_speaker_boost": self.use_speaker_boost,
+            },
+        }
+        async with httpx.AsyncClient(timeout=120.0) as client:
+            response = await client.post(
+                f"{ELEVENLABS_BASE_URL}/text-to-speech/{self.voice_id}/with-timestamps",
+                headers={"xi-api-key": self.api_key, "Content-Type": "application/json"},
+                json=body,
+            )
+            response.raise_for_status()
+            data = response.json()
+        words = words_from_alignment(data.get("alignment") or {})
+        if not words or not data.get("audio_base64"):
+            raise ValueError("the voice response has no audio or no timing")
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(output_path).write_bytes(base64.b64decode(data["audio_base64"]))
+        duration = self._estimate_mp3_duration(output_path)
+        logger.info(f"Synthesized {len(text)} chars with {len(words)} word times -> {output_path} (~{duration:.0f}s)")
+        return duration, words
 
     async def synthesize_long_text(
         self,

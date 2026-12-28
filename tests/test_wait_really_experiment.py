@@ -75,6 +75,20 @@ def test_photo_crop_fills_the_screen_and_keeps_the_face():
     assert portrait_crop(640, 400, 300, 600, 450) is None
 
 
+def test_word_times_come_from_the_voice():
+    from prolific.services.tts import words_from_alignment
+
+    text = "Goats beg. Really - yes!"
+    times = [i * 0.1 for i in range(len(text))]
+    words = words_from_alignment({
+        "characters": list(text), "character_start_times_seconds": times,
+        "character_end_times_seconds": [t + 0.1 for t in times],
+    })
+    assert [w for w, _, _ in words] == ["Goats", "beg.", "Really", "yes!"]
+    assert words[0][1] == 0.0 and abs(words[0][2] - 0.5) < 1e-9 and abs(words[1][1] - 0.6) < 1e-9
+    assert words_from_alignment({}) == []
+
+
 def test_hook_text_shows_on_even_shorts_only(tmp_path):
     import sys
 

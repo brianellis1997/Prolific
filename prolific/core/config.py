@@ -201,6 +201,7 @@ class Settings(BaseSettings):
     shorts_caption_words_per_group: int = 4
     shorts_dynamic_captions: bool = True
     shorts_hook_text: str = "alternate"
+    shorts_tts_timestamps: bool = True
     shorts_sound_design_enabled: bool = True
     shorts_clip_motion_enabled: bool = True
 

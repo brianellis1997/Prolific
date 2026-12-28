@@ -230,7 +230,7 @@ async def clip_director_node(state: ShortsPipelineState) -> dict:
         return {"errors": ["Clip director needs script + audio"], "current_phase": "failed"}
 
     caption_service = get_caption_service()
-    caption_segments = await caption_service.generate_word_timestamps(audio_path)
+    caption_segments = state.get("caption_segments") or await caption_service.generate_word_timestamps(audio_path)
     logger.info(f"Got {len(caption_segments)} word timestamps ({audio_duration:.1f}s audio)")
 
     if not caption_segments:

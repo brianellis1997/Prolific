@@ -42,12 +42,22 @@ async def tts_generation_node(state: ShortsPipelineState) -> dict:
         return await _generate_segmented_tts(tts, story_plan, output_dir, script)
 
     output_path = str(output_dir / "narration.mp3")
-    duration = await tts.synthesize_text(script.full_text, output_path)
+    caption_segments = None
+    if settings.shorts_tts_timestamps:
+        try:
+            from prolific.shorts.schemas import CaptionSegment
+            duration, words = await tts.synthesize_with_word_times(script.full_text, output_path)
+            caption_segments = [CaptionSegment(word=w, start_time=a, end_time=b) for w, a, b in words]
+        except Exception as e:
+            logger.warning(f"Voice timing failed, using plain speech and Whisper: {e}")
+    if caption_segments is None:
+        duration = await tts.synthesize_text(script.full_text, output_path)
     logger.info(f"Narration generated: {output_path} (~{duration:.1f}s)")
 
     return {
         "audio_path": output_path,
         "audio_duration_seconds": duration,
+        "caption_segments": caption_segments,
         "current_phase": "video_assembly",
         "messages": [AIMessage(content=f"Narration: {duration:.1f}s")],
     }

@@ -102,6 +102,25 @@ def test_hook_text_shows_on_even_shorts_only(tmp_path):
     videos = [{"id": v} for v in ("old", "39fGgr_WB0A", "n776", "n777", "n778")]
     assert hook_text_groups(videos) == {"n777": False, "n778": True}
 
+
+def test_checkin_counts_slots_and_studio_shorts_apart(tmp_path):
+    import json
+    import sys
+    from datetime import datetime
+    from pathlib import Path
+    from zoneinfo import ZoneInfo
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from wait_really_checkin import expected_slots, studio_ids
+
+    et = ZoneInfo("America/New_York")
+    assert expected_slots(datetime(2026, 12, 28, 0, 0, tzinfo=et), datetime(2026, 12, 29, 23, 0, tzinfo=et)) == 6
+    assert expected_slots(datetime(2026, 12, 29, 0, 0, tzinfo=et), datetime(2026, 12, 30, 23, 0, tzinfo=et)) == 5
+    log = tmp_path / "published.json"
+    assert studio_ids(log) == set()
+    log.write_text(json.dumps([{"id": "abc"}, {"id": "def"}]))
+    assert studio_ids(log) == {"abc", "def"}
+
     segments = [CaptionSegment(word=w, start_time=i * 0.4, end_time=i * 0.4 + 0.35) for i, w in enumerate("Goats ask humans for help.".split())]
     service = CaptionService(api_key="x")
     with_hook = service.generate_dynamic_ass(segments, str(tmp_path / "a.ass"), hook_text="Goats ask {for} help", hook_end=2.0)

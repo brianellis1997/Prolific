@@ -18,6 +18,21 @@ COHORTS = {
 STATE_FILE = Path("docs/wait_really_checkin_state.json")
 HOOK_TEXT_ANCHOR = ("39fGgr_WB0A", 775)
 HOOK_TEXT_FIRST = 777
+STUDIO_LOG = Path.home() / "repos/WaitReallyStudio/published.json"
+SLOT_HOURS = [(date(2026, 1, 1), (10, 15, 20)), (date(2026, 12, 30), (10, 20))]
+
+
+def studio_ids(log: Path = STUDIO_LOG) -> set[str]:
+    return {x["id"] for x in json.loads(log.read_text())} if log.exists() else set()
+
+
+def expected_slots(start: datetime, now: datetime) -> int:
+    expected, day = 0, start.date()
+    while day <= now.date():
+        hours = [h for since, h in SLOT_HOURS if since <= day][-1]
+        expected += sum(start <= datetime(day.year, day.month, day.day, h, 5, tzinfo=ET) <= now for h in hours)
+        day += timedelta(days=1)
+    return expected
 
 
 def hook_text_groups(videos: list[dict]) -> dict[str, bool]:
@@ -138,13 +153,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Wait Really check-in: pipeline health, same-age performance, hook rate, comments.")
     parser.add_argument("--credentials", default="youtube_credentials.json")
     parser.add_argument("--start", default="2026-11-19T00:13", help="start of the version under test, ET")
-    parser.add_argument("--slots", default="10,15,20", help="upload hours ET")
     args = parser.parse_args()
     start = datetime.fromisoformat(args.start).replace(tzinfo=ET)
     now = datetime.now(ET)
     yt, ya = clients(args.credentials)
     videos, problems = uploads(yt)
-    current = [v for v in videos if v["published"] >= start]
+    studio = studio_ids()
+    pipeline = [v for v in videos if v["id"] not in studio]
+    current = [v for v in pipeline if v["published"] >= start]
     state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
     public_ids = {v["id"] for v in videos}
     gone = [vid for vid in state.get("public_ids", []) if vid not in public_ids and not any(p["id"] == vid for p in problems)]
@@ -160,17 +176,8 @@ def main() -> None:
             if status["privacyStatus"] != "public" or status.get("uploadStatus") != "processed" or it.get("contentDetails", {}).get("regionRestriction"):
                 problems.append({"id": vid, "title": it["snippet"]["title"], "issue": f"was public, now {status['privacyStatus']} / {status.get('uploadStatus')} {status.get('rejectionReason', '')}".strip()})
 
-    expected = 0
-    slots = [int(h) for h in args.slots.split(",")]
-    day = start.date()
-    while day <= now.date():
-        for h in slots:
-            t = datetime(day.year, day.month, day.day, h, 5, tzinfo=ET)
-            if start <= t <= now:
-                expected += 1
-        day += timedelta(days=1)
     print(f"Wait Really check-in, {now:%a %b %d %H:%M} ET. Version under test since {start:%b %d %H:%M} ET.")
-    print(f"Pipeline: {len(current)} shorts published, {expected} slots expected.")
+    print(f"Pipeline: {len(current)} shorts published, {expected_slots(start, now)} slots expected.")
 
     curves = {}
     for name, (a, b) in COHORTS.items():
@@ -192,7 +199,7 @@ def main() -> None:
         if r:
             print(f"Median of new shorts (1+ days old) vs {name}: {st.median(r):.2f}x (n={len(r)})")
     split = {"with real clips": [], "without real clips": []}
-    hook_text = hook_text_groups(videos)
+    hook_text = hook_text_groups(pipeline)
     hook_split = {"on": [], "off": []}
     first_name = next(iter(COHORTS))
     for v in current:
@@ -208,6 +215,17 @@ def main() -> None:
     for v in current:
         for credit in v["real_clips"]:
             print(f"  real clip in {v['id']} ({v['title'][:40]}): {credit[:120]}")
+
+    made = [v for v in videos if v["id"] in studio]
+    made_rates = hook_rates(ya, [v["id"] for v in made], min(v["published"] for v in made).date(), now.date()) if made else {}
+    if made:
+        print("\n| 3D studio short | Age (days) | Views | Against a typical short | Hook rate | Comments |\n| --- | --- | --- | --- | --- | --- |")
+    for v in made:
+        age = (now - v["published"]).total_seconds() / 86400
+        typical = st.median(at_age(c, age) for c in curves[first_name]) if curves[first_name] else 0
+        ratio = f"{v['views'] / typical:.2f}x" if typical >= 1 else ""
+        stay = f"{made_rates[v['id']]:.0f}%" if v["id"] in made_rates else "not in yet"
+        print(f"| {v['published']:%m-%d %H}h {v['title'][:55]} | {age:.1f} | {v['views']:,} | {ratio} | {stay} | {v['comments']} |")
 
     print(f"\nVideo status problems: {len(problems)}")
     for p in problems:

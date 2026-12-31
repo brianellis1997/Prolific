@@ -104,7 +104,7 @@ class Settings(BaseSettings):
 
     # YouTube Pipeline
     youtube_script_model: str = "google/gemini-3-flash-preview"
-    youtube_image_model: str = "google/gemini-3.1-flash-image-preview"
+    youtube_image_model: str = "google/gemini-3.1-flash-image"
     # Length target: 3hr / ~20K words / 15 sections (rebalanced 2026-05-12).
     # Previously 10K/8 since 2026-03-28 commit 2d60e40, which had panic-cut the
     # original 30K/18 default to dodge a Railway-side issue with the longer
@@ -190,7 +190,7 @@ class Settings(BaseSettings):
 
     # Shorts Pipeline
     shorts_script_model: str = "google/gemini-3-flash-preview"
-    shorts_image_model: str = "google/gemini-3.1-flash-image-preview"
+    shorts_image_model: str = "google/gemini-3.1-flash-image"
     shorts_target_duration_seconds: int = 28
     shorts_num_visuals: int = 10
     shorts_image_style: str = "bold digital art, dramatic lighting, vibrant colors, 9:16 portrait composition"

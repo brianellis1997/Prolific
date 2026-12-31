@@ -98,6 +98,7 @@ async def _search_and_select(
     scene_description: str,
     narration_text: str,
     previous_thumbnail: bytes | None,
+    opening: bool = False,
 ) -> tuple[list[dict], int]:
     """Search Pexels, get candidates, use vision to pick the best one.
 
@@ -140,6 +141,7 @@ async def _search_and_select(
                 scene_description=scene_description,
                 narration_text=narration_text,
                 previous_clip_thumbnail=previous_thumbnail,
+                opening=opening,
             )
             return candidates, best_idx
 
@@ -324,7 +326,7 @@ async def stock_clip_sourcing_node(state: ShortsPipelineState) -> dict:
         )
         candidates, best_idx = (([], 0) if result else await _search_and_select(
             pexels, asset.search_query, used_video_ids,
-            scene_desc, narration, previous_thumbnail,
+            scene_desc, narration, previous_thumbnail, opening=asset.narration_start < 0.1,
         ))
         if candidates and needs_subject:
             verified = await pick_verified_candidate(candidates, best_idx, animal_subject, thumbnail_shows_subject)

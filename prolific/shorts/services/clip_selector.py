@@ -41,11 +41,25 @@ async def _download_thumbnail(url: str) -> bytes | None:
         return None
 
 
+OPENING_RULE = (
+    "OPENING SHOT: this is the first thing a viewer sees, and most people swipe away within one second. "
+    "Score each clip 0.0-1.0 on STOPPING POWER: one subject that fills a large part of the frame and that a person "
+    "understands at once, vivid color, good light, and smooth, pleasant motion if possible (pouring, melting, "
+    "swirling, slicing, a face close to the camera). A dark, gray or cluttered clip or a tiny subject scores 0.4 or "
+    "lower. A clip without the right subject scores 0.2 or lower. Return the 1-based index of the best clip."
+)
+RELEVANCE_RULE = (
+    "Score each clip 0.0-1.0 on relevance to the scene/narration. "
+    "Return the 1-based index of the best clip."
+)
+
+
 async def select_best_clip(
     candidates: list[ClipCandidate],
     scene_description: str,
     narration_text: str,
     previous_clip_thumbnail: bytes | None = None,
+    opening: bool = False,
 ) -> int:
     """Use vision model to pick the best clip from candidates.
 
@@ -57,6 +71,7 @@ async def select_best_clip(
         scene_description: What this shot should show (from clip director)
         narration_text: What's being said during this clip
         previous_clip_thumbnail: Thumbnail bytes of the previous clip (for flow checking)
+        opening: True for the first shot of the short, which adds the OPENING_RULE
 
     Returns:
         Index of the best candidate (0-based)
@@ -120,8 +135,7 @@ async def select_best_clip(
         f"a clip whose main subject is something else scores 0.2 or lower, even if it matches a word in the "
         f"narration (a snail for a shrimp's 'shell', a modern truck for a 'covered wagon'). A plain clip of the "
         f"right subject beats a striking clip of the wrong one.\n\n"
-        f"Score each clip 0.0-1.0 on relevance to the scene/narration. "
-        f"Return the 1-based index of the best clip."
+        f"{OPENING_RULE if opening else RELEVANCE_RULE}"
     )
 
     from langchain_core.messages import HumanMessage
@@ -147,7 +161,7 @@ async def select_best_clip(
 
         scores_str = ", ".join(f"{s:.1f}" for s in (result.relevance_scores or []))
         logger.info(
-            f"  Vision selected clip {best_1indexed}/{len(valid_thumbs)} "
+            f"  Vision selected {'opening ' if opening else ''}clip {best_1indexed}/{len(valid_thumbs)} "
             f"(scores: [{scores_str}]) — {result.reasoning[:80]}"
         )
         return chosen_original_idx

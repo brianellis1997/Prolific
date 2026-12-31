@@ -103,6 +103,46 @@ def test_hook_text_shows_on_even_shorts_only(tmp_path):
     assert hook_text_groups(videos) == {"n777": False, "n778": True}
 
 
+def test_only_the_first_shot_is_picked_on_stopping_power(monkeypatch):
+    import asyncio
+
+    from prolific.shorts.nodes import stock_clip_sourcing as sourcing
+    from prolific.shorts.services import clip_selector as cs
+
+    asked = []
+
+    class FakeModel:
+        def with_structured_output(self, schema):
+            return self
+
+        async def ainvoke(self, messages, config=None):
+            asked.append(messages[0].content[0]["text"])
+            return cs.ClipScore(best_index=2, relevance_scores=[0.1, 0.9], reasoning="large and bright")
+
+    class FakeService:
+        def get_llm(self, *a, **k):
+            return FakeModel()
+
+        def get_model_name(self, *a):
+            return "x"
+
+        def _inject_date_context(self, messages):
+            return messages
+
+    async def thumb(url):
+        return b"jpg"
+
+    monkeypatch.setattr(cs, "get_llm_service", lambda: FakeService())
+    monkeypatch.setattr(cs, "_download_thumbnail", thumb)
+    clips = [cs.ClipCandidate(video_id=str(i), thumbnail_url="u") for i in range(2)]
+    assert asyncio.run(cs.select_best_clip(clips, "a bee", "Bees count.", opening=True)) == 1
+    assert asyncio.run(cs.select_best_clip(clips, "a bee", "Bees count.")) == 1
+    assert "STOPPING POWER" in asked[0] and "relevance to the scene" not in asked[0]
+    assert "STOPPING POWER" not in asked[1] and "relevance to the scene" in asked[1]
+    assert all("SUBJECT RULE" in text for text in asked)
+    assert "opening" in sourcing._search_and_select.__annotations__
+
+
 def test_checkin_counts_slots_and_studio_shorts_apart(tmp_path):
     import json
     import sys
